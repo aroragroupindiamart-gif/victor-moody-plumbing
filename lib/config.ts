@@ -15,6 +15,13 @@ export const GSC_TOKEN  = process.env.NEXT_PUBLIC_GSC_TOKEN  ?? "";
 // Defaults to NEXT_PUBLIC_LAUNCH_DATE, or dynamically to today if not provided.
 export const LAUNCH_DATE = process.env.NEXT_PUBLIC_LAUNCH_DATE ?? new Date().toISOString().split("T")[0];
 
+// Drip mode:
+// - "progressive" (Script B): 24-week (6-month) crawl-budget drip with noindex on locked pages
+// - "all" (Script A): full ~337k page catalog exposed from Day 1
+export type DripMode = "all" | "progressive";
+export const DRIP_MODE: DripMode =
+  (process.env.NEXT_PUBLIC_DRIP_MODE ?? "progressive").toLowerCase() === "all" ? "all" : "progressive";
+
 /**
  * Per-site offset for spintax variant selection (see lib/spintax.ts).
  */
