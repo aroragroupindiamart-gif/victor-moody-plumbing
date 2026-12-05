@@ -7,7 +7,7 @@ import {
 } from "@/lib/data";
 import {
   BRAND_NAME, PHONE_NUMBER, PHONE_TEL, SITE_URL, NICHE, NICHE_PLURAL,
-  SCHEMA_TYPE, ACTIVE_CONCEPT,
+  SCHEMA_TYPE, ACTIVE_CONCEPT, GEO_SCOPE,
 } from "@/lib/config";
 import Footer from "@/components/Footer";
 import HubTemplate from "@/components/HubTemplate";
@@ -59,6 +59,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   // Check state code
   const stateCode = state.toUpperCase();
+  if (GEO_SCOPE.length > 0 && !GEO_SCOPE.includes(stateCode)) {
+    return { title: "Not Found" };
+  }
   const [stateRow, drippedLocations] = await Promise.all([
     getStateByCode(stateCode),
     getDripLocationsByState(stateCode),
@@ -91,6 +94,9 @@ export default async function StateOrHubPage({ params }: Props) {
 
   // 3. Check if state code
   const stateCode = state.toUpperCase();
+  if (GEO_SCOPE.length > 0 && !GEO_SCOPE.includes(stateCode)) {
+    notFound();
+  }
   const [stateRow, drippedLocations] = await Promise.all([
     getStateByCode(stateCode),
     getDripLocationsByState(stateCode),

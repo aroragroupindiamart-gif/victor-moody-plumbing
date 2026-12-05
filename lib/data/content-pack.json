@@ -1,55 +1,81 @@
 {
   "intro": [
-    "When you need {kw} in {cityName}, you need a trusted professional who responds fast. Our licensed {nichePluralLower} are ready 24 hours a day, 7 days a week.",
-    "{cityName} residents rely on {brandName} for dependable {kw}. Our certified {nichePluralLower} serve the entire {cityName} area with same-day service available.",
-    "Don't let a {nicheLower} problem disrupt your life. Our {cityName} {kw} specialists have the tools and experience to resolve any issue quickly — the first time.",
-    "For {kw} in {cityName}, our team of licensed, insured {nichePluralLower} brings years of hands-on experience and guaranteed workmanship to every job."
+    "When you need {kw} in {cityName}, {brandName} connects you with qualified local {nichePluralLower} ready to respond 24/7. Call {phoneNumber} for immediate dispatch.",
+    "Dealing with a {kw} issue in {cityName}? {brandName} provides round-the-clock {nicheLower} service across the {cityName} area. Call {phoneNumber} for prompt dispatch.",
+    "For reliable {kw} in {cityName}, trust {brandName}. Our local {nichePluralLower} handle residential and commercial {nicheLower} calls day and night — call {phoneNumber}.",
+    "Need {kw} in {cityName} right now? {brandName} dispatches local {nichePluralLower} 24 hours a day, 7 days a week. Reach our team at {phoneNumber}.",
+    "Looking for dependable {kw} in {cityName}? {brandName} dispatches experienced {nichePluralLower} equipped for same-day diagnostics and repairs. Call {phoneNumber} anytime.",
+    "Homeowners in {cityName} rely on {brandName} for prompt {kw} solutions. Our local {nicheLower} crews answer live 24/7 at {phoneNumber}.",
+    "Protect your {cityName} property with timely {kw} service from {brandName}. Speak directly with a local coordinator now at {phoneNumber}."
   ],
   "body1": [
-    "Our {cityName} {nichePluralLower} bring years of hands-on experience in {kw}. Every technician is fully licensed, insured, and background-checked. We use professional-grade equipment to ensure lasting results.",
-    "For {kw} in {cityName}, no job is too big or too small. We handle everything from routine maintenance to complex emergency repairs, always delivering the highest standard of workmanship.",
-    "{brandName} has built a reputation in {cityName} by providing honest, transparent {kw} at fair prices. We give upfront quotes with no hidden fees, and our technicians explain every step before they begin work.",
-    "When it comes to {kw} in {cityName}, our crew arrives on time, respects your property, and cleans up completely before leaving. All work is backed by a written guarantee."
+    "Our {cityName} {nichePluralLower} bring years of hands-on experience in {kw}. Every technician is qualified, insured, and equipped with professional-grade diagnostic tools to ensure lasting results.",
+    "At {brandName}, we know {nicheLower} issues don't wait for business hours. Our {cityName} specialists arrive in stocked service vehicles to diagnose {kw} problems accurately on the first visit.",
+    "Whether it's an urgent repair or routine {nicheLower} maintenance in {cityName}, {brandName} delivers dependable {kw} workmanship backed by clear upfront pricing.",
+    "From minor leaks to complex {kw} projects in {cityName}, our experienced {nichePluralLower} use proven diagnostic methods and durable replacement components.",
+    "Each {cityName} {nicheLower} call begins with a thorough system inspection so {kw} root causes—not just surface symptoms—are resolved properly.",
+    "Serving neighborhoods throughout {cityName}, {brandName} pairs modern diagnostic equipment with practical field expertise for every {kw} job.",
+    "Our {cityName} service trucks carry common replacement valves, fittings, and testing gauges so most {kw} repairs can be completed without unnecessary delays."
   ],
   "body2": [
-    "Whether you're dealing with an urgent situation or planning a scheduled {kw} project in {cityName}, we make the process easy. Call us any time, day or night.",
-    "Our {kw} services in {cityName} are backed by a workmanship warranty. We stand behind every job, ensuring you have peace of mind long after our technicians leave.",
-    "When you choose {brandName} for {kw} in {cityName}, you're choosing a team that treats your property like their own. We clean up after every job and minimize disruption.",
-    "{cityName} residents trust us for {kw} because we show up on time, price jobs fairly, and never cut corners. Call {phoneNumber} to schedule service."
+    "No matter how large or small the job, {brandName} makes {kw} in {cityName} straightforward. You receive a clear written estimate before any work begins.",
+    "Homeowners and businesses across {cityName} count on {brandName} for prompt communication, clean workspaces, and code-compliant {kw} service. Call {phoneNumber} today.",
+    "Don't let a {nicheLower} problem worsen and cause water damage in your {cityName} property. Call {phoneNumber} now for {kw} support.",
+    "With {brandName}, getting {kw} in {cityName} is simple: one call to {phoneNumber} connects you directly with local {nicheLower} dispatch.",
+    "Before any repair starts in {cityName}, our technician explains the scope, timeline, and written cost for your {kw} service.",
+    "Avoid secondary property damage from delayed {kw} repairs in {cityName}. Contact {brandName} at {phoneNumber} for same-day service.",
+    "Every {kw} installation and repair in {cityName} follows local building standards and includes a workmanship warranty from {brandName}."
   ],
   "trustBulletSets": [
     [
-      "Fully licensed and insured {kw} technicians",
-      "24/7 emergency response — no extra charge for nights or weekends",
-      "Upfront, transparent pricing — no hidden fees",
-      "All work backed by our workmanship guarantee",
-      "Locally trusted in {cityName}"
+      "Experienced local {nichePluralLower} serving {cityName}",
+      "24/7 emergency dispatch — nights, weekends & holidays",
+      "Upfront written pricing before work begins",
+      "Same-day service available across {cityName}",
+      "Workmanship warranty on repairs & installations"
     ],
     [
-      "Same-day {kw} service available in {cityName}",
-      "Background-checked technicians — safe for your home and family",
-      "Free estimates on major jobs",
-      "We use only quality, code-compliant materials",
-      "Eco-friendly options available upon request"
+      "Serving {cityName} residential & commercial properties",
+      "Prompt dispatch across the {cityName} metro",
+      "Clear estimates before any work starts",
+      "Quality {kw} diagnostics & repairs",
+      "Clean, respectful service in your home"
     ],
     [
-      "Rapid response — most jobs dispatched within the hour",
-      "{cityName} residents have trusted us for years",
-      "Expert {kw} diagnosis — right the first time",
-      "Flexible appointment times including evenings and weekends",
-      "Fully equipped for on-the-spot repairs"
+      "Qualified local {nichePluralLower} in {cityName}",
+      "Round-the-clock availability — call {phoneNumber} anytime",
+      "Transparent scope & pricing reviewed upfront",
+      "Stocked service vans for faster completion",
+      "Locally focused support for {cityName} homeowners"
+    ],
+    [
+      "Dedicated {cityName} {nicheLower} dispatch team",
+      "Thorough diagnostic inspection before quoting",
+      "Code-compliant {kw} repairs & replacements",
+      "No-obligation written estimates on site",
+      "Available 24/7 for urgent {cityName} calls"
+    ],
+    [
+      "Trained specialists for {kw} in {cityName}",
+      "Live coordinator answers at {phoneNumber}",
+      "Durable parts and manufacturer-grade fittings",
+      "Upfront quote approval prior to starting work",
+      "Post-repair pressure and leak verification"
     ]
   ],
   "faqCostAnswers": [
-    "The cost of {kw0} in {cityName} varies based on the scope of work. We provide free estimates on all major jobs and upfront quotes before any work begins. Call {phoneNumber} for a quote.",
-    "Pricing for {kw0} in {cityName} depends on factors like the severity and access required. We offer competitive, transparent pricing. Call us at {phoneNumber} for an accurate estimate."
+    "The cost of {kw0} in {cityName} depends on the scope of work, parts required, and accessibility. Call {phoneNumber} for an upfront estimate.",
+    "Pricing for {kw0} in {cityName} varies based on job complexity and materials. {brandName} provides a clear written quote before starting any work.",
+    "Total {kw0} cost in {cityName} is determined after an on-site diagnostic check. Our technician reviews all options and pricing with you upfront."
   ],
   "faqArrivalAnswers": [
-    "For emergency {kw1} calls in {cityName}, we typically dispatch a technician within 30–60 minutes. For scheduled appointments, we offer same-day and next-day availability.",
-    "Our {cityName} {nichePluralLower} are strategically located for fast response. Emergency calls are typically answered within the hour."
+    "Our {cityName} {nichePluralLower} offer prompt same-day dispatch, with 24/7 emergency availability. Call {phoneNumber} to confirm current arrival windows.",
+    "We dispatch the nearest available {cityName} specialist as soon as you call {phoneNumber}, with 24/7 coverage for urgent {kw1} issues.",
+    "Arrival timing in {cityName} depends on current dispatch volume and neighborhood location. Call {phoneNumber} for the next available window."
   ],
   "faqBeforeArrivalAnswers": [
-    "For most service calls, just ensure the technician can access the work area. If there is an active problem, try to isolate it to minimize damage. Our dispatcher can walk you through any emergency steps.",
-    "Clear the work area so our technician has room to work safely. Our dispatcher can walk you through any emergency steps when you call {phoneNumber}."
+    "If water is actively leaking, locate and close your main water shutoff valve and clear access to the work area before our {cityName} technician arrives.",
+    "Turn off the nearest fixture shutoff valve if safe to do so, move valuables out of damp areas, and ensure clear access for our {cityName} crew.",
+    "Shut off the local water supply valve if there is active flooding, keep electrical appliances clear of standing water, and our {cityName} technician will handle the rest."
   ]
 }

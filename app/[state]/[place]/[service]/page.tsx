@@ -127,7 +127,9 @@ function bodyParagraph2(svcName: string, cityName: string, keywords: string[], l
 function trustBullets(svcName: string, cityName: string, keywords: string[], locId: number, svcId: number): string[] {
   const kw = selectVariant(keywords, locId, svcId + 3, CONTENT_SALT);
   const sets = CONTENT_PACK.trustBulletSets;
-  const set = sets[Math.abs((locId * 31 + svcId + CONTENT_SALT * 97) % sets.length)];
+  let h = Math.imul(locId ^ 0x9e3779b9, 2654435761) ^ Math.imul(svcId + 7, 2246822519) ^ Math.imul(CONTENT_SALT + 31, 3266489917);
+  h = Math.imul(h ^ (h >>> 16), 0x45d9f3b);
+  const set = sets[((h ^ (h >>> 16)) >>> 0) % sets.length];
   return set.map((template) =>
     renderTemplate(template, {
       kw, cityName,

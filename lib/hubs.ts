@@ -57,7 +57,7 @@ export const AUTHORITY_HUBS: AuthorityHub[] = [
         a: "A sudden drop across all fixtures usually points to either a ruptured diaphragm inside your Pressure Reducing Valve (PRV), an emergency municipal water main shutdown, or a major subterranean pipe rupture on your private supply line."
       },
       {
-        q: "Can mineral scale cause low water pressure in Arizona and California homes?",
+        q: "Can mineral scale cause low water pressure in hard-water homes?",
         a: "Yes. High mineral hardness (12–22 GPG) across Southwestern municipal supplies causes calcium carbonate scale to accumulate inside galvanized steel and copper piping, choking water flow over time."
       },
       {
@@ -106,7 +106,7 @@ export const AUTHORITY_HUBS: AuthorityHub[] = [
       },
       {
         q: "How long does a Pressure Reducing Valve (PRV) typically last?",
-        a: "In hard water environments (like Arizona and Southern California), PRV diaphragms and internal springs typically last 7 to 12 years before mineral crusting and rubber degradation cause pressure creep."
+        a: "In hard water environments, PRV diaphragms and internal springs typically last 7 to 12 years before mineral crusting and rubber degradation cause pressure creep."
       },
       {
         q: "How can I tell if my PRV has failed?",
@@ -333,7 +333,7 @@ export const AUTHORITY_HUBS: AuthorityHub[] = [
     keyCodesAndStandards: [
       "ASTM D3309: Standard Specification for Polybutylene (PB) Plastic Hot- and Cold-Water Distribution Systems (Withdrawn)",
       "Class Action Settlement Cox v. Shell Oil Co. ($950M fund, expired)",
-      "California & Arizona Residential Building Codes: Prohibited Pipe Materials"
+      "Regional Residential Building Codes: Legacy & Prohibited Pipe Materials"
     ],
     symptoms: [
       "Dull grey flexible plastic tubing entering water heater or passing through basement joists",

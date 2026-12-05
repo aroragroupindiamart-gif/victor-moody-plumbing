@@ -101,8 +101,8 @@ export default async function HomePage() {
               margin: "0 auto 36px",
             }}
           >
-            {BRAND_NAME} connects homeowners and property managers with verified local {NICHE_PLURAL.toLowerCase()}.
-            Upfront flat-rate pricing, 30&ndash;45 minute on-site arrival, and zero after-hours fees.
+            {BRAND_NAME} connects homeowners and property managers with local {NICHE_PLURAL.toLowerCase()}.
+            Upfront written estimates, 24/7 dispatch availability, and transparent service standards.
           </p>
 
           <div style={{ display: "flex", gap: 16, justifyContent: "center", flexWrap: "wrap", marginBottom: 36 }}>
@@ -142,9 +142,9 @@ export default async function HomePage() {
           </div>
 
           <div style={{ display: "flex", gap: 24, justifyContent: "center", flexWrap: "wrap", fontSize: "0.9rem", color: t.palette.muted, fontWeight: 600 }}>
-            <span>✓ Verified State Licensed</span>
-            <span>✓ Upfront Pricing Guarantee</span>
-            <span>✓ 30&ndash;45 Min Average Response</span>
+            <span>✓ Licensed &amp; Insured Network</span>
+            <span>✓ Upfront Written Estimates</span>
+            <span>✓ 24/7 Emergency Dispatch</span>
           </div>
         </div>
       </section>

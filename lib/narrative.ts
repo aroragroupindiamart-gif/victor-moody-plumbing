@@ -4,9 +4,11 @@ export type EnrichedLocation = Location;
 export type ServiceItem = Service;
 
 function formatAdminUnit(loc: EnrichedLocation): string {
-  if (loc.state_code === "LA") return `${loc.county_name} Parish`;
-  if (loc.state_code === "AK") return `${loc.county_name} Borough`;
-  return `${loc.county_name} County`;
+  const name = (loc.county_name || "").trim();
+  if (/parish$|borough$|county$|census area$|municipality$/i.test(name)) return name;
+  if (loc.state_code === "LA") return `${name} Parish`;
+  if (loc.state_code === "AK") return `${name} Borough`;
+  return `${name} County`;
 }
 
 function classifyService(svc: ServiceItem): {
@@ -64,7 +66,23 @@ function classifyService(svc: ServiceItem): {
       complianceNote: "mandatory municipal pressure testing and certification",
     };
   }
-  if (s.includes("pipe") || s.includes("leak") || s.includes("burst") || s.includes("repipe") || s.includes("slab") || s.includes("main")) {
+  if (s.includes("faucet") || s.includes("sink") || s.includes("garbage-disposal") || s.includes("disposal")) {
+    return {
+      category: "fixture",
+      componentPhrase: "ceramic cartridges, supply stops, and sink P-traps",
+      failureMode: "mineral seating wear and strainer seal leakage",
+      complianceNote: "potable supply air-gap and flow-rate code compliance",
+    };
+  }
+  if (s.includes("shower") || s.includes("tub") || s.includes("bath") || s.includes("valve") || s.includes("bibb")) {
+    return {
+      category: "fixture",
+      componentPhrase: "pressure-balancing mixing valves, diverter stems, and cartridges",
+      failureMode: "thermostatic cartridge scaling and stem O-ring fatigue",
+      complianceNote: "ASSE anti-scald mixing valve and backflow standards",
+    };
+  }
+  if (s.includes("pipe") || s.includes("leak") || s.includes("burst") || s.includes("repipe") || s.includes("slab") || s.includes("main") || s.includes("water-line") || s.includes("sewer-line")) {
     return {
       category: "pipe",
       componentPhrase: "supply manifolds, dielectric unions, and shutoff valves",

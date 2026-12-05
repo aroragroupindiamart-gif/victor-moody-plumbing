@@ -217,9 +217,9 @@ export async function getNearbyLocations(locationId: number, stateCode: string, 
 }
 
 /* ================================================================
- * 24-WEEK (6-MONTH) PROGRESSIVE CRAWL-BUDGET DRIP ENGINE
+ * 180-DAY (EXACT 6-MONTH) PROGRESSIVE CRAWL-BUDGET DRIP ENGINE
  * Script A (NEXT_PUBLIC_DRIP_MODE="all"): Exposes all ~337k pages Day 1.
- * Script B (NEXT_PUBLIC_DRIP_MODE="progressive", default): 168-day ramp.
+ * Script B (NEXT_PUBLIC_DRIP_MODE="progressive", default): 180-day ramp.
  * ================================================================ */
 
 export function getDaysElapsed(): number {
@@ -230,16 +230,16 @@ export function getDaysElapsed(): number {
 }
 
 /**
- * 24-Week (6-Month) Progressive Metro Growth:
- * - Weeks 1-3   (Days 0-20)   : Top 60-100 Metros
- * - Weeks 4-6   (Days 21-41)  : Top 100-250 Cities
- * - Weeks 7-9   (Days 42-62)  : Top 250-500 Cities
- * - Weeks 10-12 (Days 63-83)  : Top 500-800 Cities
- * - Weeks 13-15 (Days 84-104) : Top 800-1,200 Cities
- * - Weeks 16-18 (Days 105-125): Top 1,200-1,600 Cities
- * - Weeks 19-21 (Days 126-146): Top 1,600-2,000 Cities
- * - Weeks 22-24 (Days 147-167): Top 2,000-2,249 Cities
- * - Day 168+    (Month 6+)    : All 2,249 Cities
+ * 180-Day (6-Month) Progressive Metro Growth:
+ * - Days 0-19   : Top 60-100 Metros
+ * - Days 20-39  : Top 100-250 Cities
+ * - Days 40-59  : Top 250-500 Cities
+ * - Days 60-79  : Top 500-800 Cities
+ * - Days 80-99  : Top 800-1,200 Cities
+ * - Days 100-119: Top 1,200-1,600 Cities
+ * - Days 120-139: Top 1,600-2,000 Cities
+ * - Days 140-179: Top 2,000-2,249 Cities
+ * - Day 180+    : All 2,249 Cities
  */
 export function getDripLocationsCount(days = getDaysElapsed()): number {
   if (DRIP_MODE === "all") {
@@ -251,59 +251,59 @@ export function getDripLocationsCount(days = getDaysElapsed()): number {
     return Math.min(Number(envCount), POPULATION_SORTED_LOCATIONS.length);
   }
 
-  if (days < 21) {
+  if (days < 20) {
     return Math.min(60 + Math.floor(days * 2), 100);
   }
-  if (days < 42) {
-    return Math.min(100 + Math.floor((days - 21) * 7), 250);
+  if (days < 40) {
+    return Math.min(100 + Math.floor((days - 20) * 7.5), 250);
   }
-  if (days < 63) {
-    return Math.min(250 + Math.floor((days - 42) * 12), 500);
+  if (days < 60) {
+    return Math.min(250 + Math.floor((days - 40) * 12.5), 500);
   }
-  if (days < 84) {
-    return Math.min(500 + Math.floor((days - 63) * 14), 800);
+  if (days < 80) {
+    return Math.min(500 + Math.floor((days - 60) * 15), 800);
   }
-  if (days < 105) {
-    return Math.min(800 + Math.floor((days - 84) * 19), 1200);
+  if (days < 100) {
+    return Math.min(800 + Math.floor((days - 80) * 20), 1200);
   }
-  if (days < 126) {
-    return Math.min(1200 + Math.floor((days - 105) * 19), 1600);
+  if (days < 120) {
+    return Math.min(1200 + Math.floor((days - 100) * 20), 1600);
   }
-  if (days < 147) {
-    return Math.min(1600 + Math.floor((days - 126) * 19), 2000);
+  if (days < 140) {
+    return Math.min(1600 + Math.floor((days - 120) * 20), 2000);
   }
-  if (days < 168) {
-    return Math.min(2000 + Math.floor((days - 147) * 12), POPULATION_SORTED_LOCATIONS.length);
+  if (days < 180) {
+    return Math.min(2000 + Math.floor((days - 140) * 7), POPULATION_SORTED_LOCATIONS.length);
   }
 
   return POPULATION_SORTED_LOCATIONS.length;
 }
 
 /**
- * 24-Week (6-Month) Progressive Service Expansion:
- * - Weeks 1-3   (Days 0-20)   : Core 10 High-Intent Emergency Services
- * - Weeks 4-6   (Days 21-41)  : Top 15 Services
- * - Weeks 7-9   (Days 42-62)  : Top 25 Services
- * - Weeks 10-12 (Days 63-83)  : Top 35 Services
- * - Weeks 13-15 (Days 84-104) : Top 50 Services
- * - Weeks 16-18 (Days 105-125): Top 75 Services
- * - Weeks 19-21 (Days 126-146): Top 100 Services
- * - Weeks 22-24 (Days 147-167): Top 125 Services
- * - Day 168+    (Month 6+)    : All 150 Services
+ * 180-Day (6-Month) Progressive Service Expansion:
+ * - Days 0-19   : Core 10 High-Intent Emergency Services
+ * - Days 20-39  : Top 15 Services
+ * - Days 40-59  : Top 25 Services
+ * - Days 60-79  : Top 35 Services
+ * - Days 80-99  : Top 50 Services
+ * - Days 100-119: Top 75 Services
+ * - Days 120-139: Top 100 Services
+ * - Days 140-179: Top 125 Services
+ * - Day 180+    : All 150 Services
  */
 export function getDripServicesCount(days = getDaysElapsed()): number {
   if (DRIP_MODE === "all") {
     return ALL_SERVICES.length;
   }
 
-  if (days < 21) return 10;
-  if (days < 42) return 15;
-  if (days < 63) return 25;
-  if (days < 84) return 35;
-  if (days < 105) return 50;
-  if (days < 126) return 75;
-  if (days < 147) return 100;
-  if (days < 168) return 125;
+  if (days < 20) return 10;
+  if (days < 40) return 15;
+  if (days < 60) return 25;
+  if (days < 80) return 35;
+  if (days < 100) return 50;
+  if (days < 120) return 75;
+  if (days < 140) return 100;
+  if (days < 180) return 125;
   return ALL_SERVICES.length;
 }
 
