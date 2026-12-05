@@ -22,6 +22,12 @@ export type DripMode = "all" | "progressive";
 export const DRIP_MODE: DripMode =
   (process.env.NEXT_PUBLIC_DRIP_MODE ?? "progressive").toLowerCase() === "all" ? "all" : "progressive";
 
+// Optional comma-separated state codes (e.g. "OH" or "TX,LA") to scope geo-named domains
+export const GEO_SCOPE: string[] = (process.env.NEXT_PUBLIC_GEO_SCOPE ?? "")
+  .split(",")
+  .map((s) => s.trim().toUpperCase())
+  .filter((s) => /^[A-Z]{2}$/.test(s));
+
 /**
  * Per-site offset for spintax variant selection (see lib/spintax.ts).
  */

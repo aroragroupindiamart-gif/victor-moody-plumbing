@@ -3,70 +3,158 @@ import type { Location, Service } from "./data";
 export type EnrichedLocation = Location;
 export type ServiceItem = Service;
 
-export function generateLocalNarratives(loc: EnrichedLocation, svc: ServiceItem) {
-  const isHeater = svc.service_slug.includes("heater") || svc.base_keywords.some(k => k.includes("water heater"));
-  const isDrain = svc.service_slug.includes("drain") || svc.service_slug.includes("sewer") || svc.service_slug.includes("clog");
-  const isToilet = svc.service_slug.includes("toilet");
-  const isPipe = svc.service_slug.includes("pipe") || svc.service_slug.includes("leak") || svc.service_slug.includes("burst");
+function formatAdminUnit(loc: EnrichedLocation): string {
+  if (loc.state_code === "LA") return `${loc.county_name} Parish`;
+  if (loc.state_code === "AK") return `${loc.county_name} Borough`;
+  return `${loc.county_name} County`;
+}
 
+function classifyService(svc: ServiceItem): {
+  category: "heater" | "drain" | "toilet" | "pipe" | "pump" | "filtration" | "gas" | "fixture";
+  componentPhrase: string;
+  failureMode: string;
+  complianceNote: string;
+} {
+  const s = svc.service_slug.toLowerCase();
+  if (s.includes("heater") || s.includes("boiler")) {
+    return {
+      category: "heater",
+      componentPhrase: "heat exchangers, anode rods, and pressure relief valves",
+      failureMode: "mineral sediment accumulation and thermal transfer loss",
+      complianceNote: "pressure vessel and thermal expansion compliance",
+    };
+  }
+  if (s.includes("drain") || s.includes("sewer") || s.includes("clog") || s.includes("rooter") || s.includes("hydro")) {
+    return {
+      category: "drain",
+      componentPhrase: "drain traps, cleanouts, and main sewer laterals",
+      failureMode: "grease buildup, scale constriction, and root intrusion",
+      complianceNote: "sanitary sewer lateral and trap-seal compliance",
+    };
+  }
+  if (s.includes("toilet") || s.includes("bidet") || s.includes("urinal")) {
+    return {
+      category: "toilet",
+      componentPhrase: "fill valves, flapper seals, and closet flanges",
+      failureMode: "mineral seating wear and wax-ring seal deterioration",
+      complianceNote: "WaterSense efficiency and backflow prevention standards",
+    };
+  }
+  if (s.includes("sump") || s.includes("pump") || s.includes("ejector") || s.includes("septic")) {
+    return {
+      category: "pump",
+      componentPhrase: "impeller assemblies, check valves, and float switches",
+      failureMode: "groundwater overload and silt/sediment binding",
+      complianceNote: "stormwater and effluent discharge code compliance",
+    };
+  }
+  if (s.includes("softener") || s.includes("filter") || s.includes("filtration") || s.includes("reverse-osmosis")) {
+    return {
+      category: "filtration",
+      componentPhrase: "resin beds, sediment pre-filters, and bypass manifolds",
+      failureMode: "hardness saturation and pressure drop across media",
+      complianceNote: "potable water cross-connection and drain air-gap standards",
+    };
+  }
+  if (s.includes("gas") || s.includes("backflow")) {
+    return {
+      category: "gas",
+      componentPhrase: "regulators, shutoff valves, and pressure-test ports",
+      failureMode: "diaphragm fatigue and pressure seal leakage",
+      complianceNote: "mandatory municipal pressure testing and certification",
+    };
+  }
+  if (s.includes("pipe") || s.includes("leak") || s.includes("burst") || s.includes("repipe") || s.includes("slab") || s.includes("main")) {
+    return {
+      category: "pipe",
+      componentPhrase: "supply manifolds, dielectric unions, and shutoff valves",
+      failureMode: "pinhole oxidation, joint fatigue, and surge stress",
+      complianceNote: "main-line pressure regulation and municipal sign-off",
+    };
+  }
+  return {
+    category: "fixture",
+    componentPhrase: "cartridge assemblies, supply stops, and aerators",
+    failureMode: "calcium scale buildup and O-ring compression wear",
+    complianceNote: "standard residential plumbing fixture code compliance",
+  };
+}
+
+export function generateLocalNarratives(loc: EnrichedLocation, svc: ServiceItem, salt = 0) {
+  const adminUnit = formatAdminUnit(loc);
+  const svcMeta = classifyService(svc);
   const homeYear = loc.median_home_year || loc.median_home_age;
-  const utilityName = loc.water_district_verified && loc.water_district_name
-    ? loc.water_district_name
-    : `municipal water utility serving ${loc.place_name}`;
-  const permitOffice = loc.permit_authority || `${loc.place_name} Building and Safety Department`;
+  const variant = Math.abs((loc.id * 17 + svc.id * 13 + salt * 37)) % 3;
 
-  // 1. Water Quality & Mineral Dynamics Block (Each sentence is locally anchored)
+  // 1. Water Quality & Mineral Dynamics (aligned 1:1 with water_hardness_desc thresholds)
   let waterDynamics = "";
   if (loc.water_hardness_ppm >= 180) {
-    waterDynamics = `Municipal water delivered across ${loc.place_name} registers at an elevated ${loc.water_hardness_ppm} PPM (${loc.water_hardness_desc}). In residential ${svc.service_name.toLowerCase()} applications throughout ${loc.place_name}, this high concentration of dissolved calcium carbonate and magnesium significantly accelerates scale build-up inside ${isToilet ? "fill valve seals and tank components" : isDrain ? "drain traps and waste lines" : "heat exchangers and internal valve seats"}. Without routine maintenance or whole-home filtration in ${loc.county_name} County, mineral sedimentation hardens at the base of equipment, dropping operational efficiency and causing premature fixture degradation.`;
-  } else if (loc.water_hardness_ppm >= 100) {
-    waterDynamics = `Water testing across ${loc.place_name} indicates an average mineral content of ${loc.water_hardness_ppm} PPM (${loc.water_hardness_desc}). While within safe municipal parameters, this moderate mineral level leaves noticeable white chalky scale around ${loc.place_name} faucet cartridges, shower diverters, and ${isToilet ? "toilet fill valves" : isDrain ? "waste interceptors" : "heating elements"}. Over a 3- to 5-year operational lifecycle in ${loc.place_name}, progressive calcification can constrict interior flow capacity and cause intermittent pressure fluctuations across fixtures.`;
+    const openers = [
+      `Water supplied across ${loc.place_name} measures ${loc.water_hardness_ppm} PPM (${loc.water_hardness_desc}).`,
+      `Regional water hardness in ${loc.place_name} averages ${loc.water_hardness_ppm} PPM, classified as ${loc.water_hardness_desc}.`,
+      `Across ${adminUnit}, residential water serving ${loc.place_name} tests near ${loc.water_hardness_ppm} PPM (${loc.water_hardness_desc}).`,
+    ];
+    waterDynamics = `${openers[variant]} For ${svc.service_name.toLowerCase()} in ${loc.place_name}, elevated dissolved calcium and magnesium accelerate scale deposits inside ${svcMeta.componentPhrase}, leading to ${svcMeta.failureMode}.`;
+  } else if (loc.water_hardness_ppm >= 121) {
+    const openers = [
+      `Water in ${loc.place_name} averages ${loc.water_hardness_ppm} PPM (${loc.water_hardness_desc}).`,
+      `Residential supply lines in ${loc.place_name} carry ${loc.water_hardness_desc.toLowerCase()} water around ${loc.water_hardness_ppm} PPM.`,
+      `Throughout ${loc.place_name} (${adminUnit}), mineral hardness averages ${loc.water_hardness_ppm} PPM (${loc.water_hardness_desc}).`,
+    ];
+    waterDynamics = `${openers[variant]} At this hardness level, progressive mineral deposits form around ${svcMeta.componentPhrase} during ${svc.service_name.toLowerCase()} work, contributing to ${svcMeta.failureMode} over time.`;
+  } else if (loc.water_hardness_ppm >= 61) {
+    const openers = [
+      `Water testing in ${loc.place_name} shows ${loc.water_hardness_ppm} PPM (${loc.water_hardness_desc}).`,
+      `Properties in ${loc.place_name} receive ${loc.water_hardness_desc.toLowerCase()} water measuring roughly ${loc.water_hardness_ppm} PPM.`,
+      `Local supply across ${adminUnit} runs near ${loc.water_hardness_ppm} PPM (${loc.water_hardness_desc}).`,
+    ];
+    waterDynamics = `${openers[variant]} While moderate mineral levels limit heavy scaling, routine ${svc.service_name.toLowerCase()} inspections still check ${svcMeta.componentPhrase} for gradual buildup and ${svcMeta.failureMode}.`;
   } else {
-    waterDynamics = `Water delivered across ${loc.place_name} tests at ${loc.water_hardness_ppm} PPM, categorized as ${loc.water_hardness_desc} water. While naturally soft water prevents calcium scaling inside ${loc.place_name} pipes and fixtures, its low mineral index increases the natural corrosiveness of standing water against legacy copper and brass fittings. In older properties throughout ${loc.place_name}, our specialists carefully inspect fixture connections for pinhole oxidation and galvanic corrosion caused by acidic municipal pH balances.`;
+    const openers = [
+      `Water delivered in ${loc.place_name} measures ${loc.water_hardness_ppm} PPM (${loc.water_hardness_desc}).`,
+      `${loc.place_name} homes receive naturally ${loc.water_hardness_desc.toLowerCase()} water around ${loc.water_hardness_ppm} PPM.`,
+      `Across ${adminUnit}, municipal water in ${loc.place_name} stays low in dissolved minerals at ${loc.water_hardness_ppm} PPM.`,
+    ];
+    waterDynamics = `${openers[variant]} Low mineral content reduces calcium scaling, so ${svc.service_name.toLowerCase()} evaluations in ${loc.place_name} focus on preventing oxidation and corrosion inside ${svcMeta.componentPhrase}.`;
   }
 
-  // 2. Housing Construction Era & Infrastructure Diagnostic (Locally anchored)
+  // 2. Housing Construction Era & Infrastructure Diagnostic
   let housingDiagnostic = "";
   if (loc.pct_pre_1975_homes >= 50) {
-    housingDiagnostic = `Approximately ${loc.pct_pre_1975_homes}% of residential properties in ${loc.place_name} date back to the pre-1975 building boom, with a median construction year of ${homeYear}. Homes from this period across ${loc.place_name} were predominantly plumbed with ${loc.dominant_pipe_era.replace(/_/g, " ")}. Today, these legacy ${loc.place_name} systems frequently present ${isDrain ? "brittle cast-iron underground sewer laterals vulnerable to shifting soils and tree root intrusions" : isToilet ? "corroded closet flanges and undersized 3-inch drain stacks" : "internal rust buildup that restricts flow volume and failing galvanized nipples at wall transitions"}.`;
+    housingDiagnostic = `About ${loc.pct_pre_1975_homes}% of homes in ${loc.place_name} were built before 1975 (median construction year ${homeYear}), typically using ${loc.dominant_pipe_era.replace(/_/g, " ")}. During ${svc.service_name.toLowerCase()} calls in ${loc.place_name}, technicians inspect aging transitions, wall stubs, and underground connections for corrosion or root stress.`;
   } else if (loc.pct_pre_1975_homes >= 25) {
-    housingDiagnostic = `With a median residential construction year of ${homeYear}, neighborhoods across ${loc.place_name} feature a mixture of mid-century architectural additions and modern developments. Properties constructed between 1975 and 1995 in ${loc.county_name} County typically utilize copper distribution lines paired with PVC or ABS drainage stacks. When addressing ${svc.service_name.toLowerCase()} in ${loc.place_name}, our technicians evaluate ${isDrain ? "drain slope gradients and camera-inspect main sewer branches" : isToilet ? "wax ring seals and water consumption efficiency" : "solder-joint integrity and atmospheric venting across branch circuits"}.`;
+    housingDiagnostic = `With a median residential build year of ${homeYear} (${loc.pct_pre_1975_homes}% pre-1975), ${loc.place_name} neighborhoods mix older ${loc.dominant_pipe_era.replace(/_/g, " ")} runs with newer renovations. Service work in ${adminUnit} checks joint transitions, venting, and supply sizing across mixed-era piping.`;
   } else {
-    housingDiagnostic = `Featuring newer residential developments with a median construction year of ${homeYear}, ${loc.place_name} homes predominantly incorporate modern PEX supply piping and engineered composite manifold systems. While modern PEX eliminates traditional metal corrosion in ${loc.place_name}, these systems remain sensitive to ${isDrain ? "improper secondary stack venting and pipe sagging" : isToilet ? "excessive municipal supply surges past standard 60 PSI" : "excessive municipal pressure surges and improper crimp-ring tensions"}. Our ${loc.place_name} diagnostic process includes calibrated pressure testing to verify lines remain within optimal operating limits.`;
+    housingDiagnostic = `With newer housing stock (median build year ${homeYear}), ${loc.place_name} properties largely use modern supply manifolds and composite drainage. Our ${svc.service_name.toLowerCase()} diagnostics in ${loc.place_name} verify pressure balance, crimp/expansion fittings, and valve integrity.`;
   }
 
-  // 3. Climate, Soil & Freeze Protocol (Locally anchored)
+  // 3. Climate, Soil & Freeze Protocol
   let climateProtocol = "";
   if (loc.frost_line_depth_inches >= 30) {
-    climateProtocol = `Due to ${loc.place_name}'s ${loc.climate_zone} climate and a regional frost line reaching ${loc.frost_line_depth_inches} inches deep, local plumbing codes mandate strict thermal freeze protection. Winter sub-freezing cold snaps in ${loc.place_name} pose an immediate hazard to uninsulated exterior hose bibbs, crawlspace water lines, and unheated garage supply loops. Rapid ice expansion inside uninsulated lines in ${loc.county_name} County creates hydrostatic pressure spikes exceeding 2,000 PSI, frequently resulting in catastrophic wall bursts upon thawing.`;
+    climateProtocol = `In ${loc.place_name}'s ${loc.climate_zone} climate with a ${loc.frost_line_depth_inches}-inch regional frost depth, cold snaps put exposed exterior lines, crawlspaces, and unheated runs at freeze-burst risk. Installations in ${adminUnit} prioritize thermal insulation and frost-proof shutoffs.`;
   } else if (loc.frost_line_depth_inches >= 10) {
-    climateProtocol = `Operating in a ${loc.climate_zone} climate with a typical ${loc.frost_line_depth_inches}-inch frost depth, ${loc.place_name} experiences episodic winter freezes alongside humid summer moisture. Rapid seasonal temperature swings across ${loc.place_name} cause continuous thermal expansion and contraction across exterior plumbing runs. We ensure all ${loc.place_name} external supply fixtures feature frost-proof vacuum breakers and closed-cell pipe insulation to withstand sudden seasonal cold fronts.`;
+    climateProtocol = `Operating in a ${loc.climate_zone} climate with a ${loc.frost_line_depth_inches}-inch frost line, ${loc.place_name} experiences seasonal freeze-thaw cycles that stress exterior valves and hose bibbs. Proper insulation and vacuum breakers protect ${loc.place_name} supply lines year-round.`;
   } else {
-    climateProtocol = `In ${loc.place_name}'s warm ${loc.climate_zone} climate with a minimal ${loc.frost_line_depth_inches}-inch frost requirement, underground infrastructure faces unique soil challenges rather than deep freezing. Regional soil expansion and contraction during dry summer months across ${loc.place_name} put shearing stress on subterranean sewer laterals and slab-penetration water lines. In addition, intense ambient heat in ${loc.county_name} County accelerates UV degradation of outdoor shutoff valves and solar-exposed piping.`;
+    climateProtocol = `In ${loc.place_name}'s ${loc.climate_zone} climate (minimal ${loc.frost_line_depth_inches}-inch frost depth), soil expansion, slab movement, and UV heat exposure are the primary stresses on underground laterals and outdoor shutoff assemblies.`;
   }
 
-  // 4. Municipal Compliance & Permitting Box
-  let inspectionReq = `Standard trade compliance under ${loc.place_name} administrative building code.`;
-  if (isHeater || isPipe) {
-    inspectionReq = `Mandatory ${loc.place_name} municipal sign-off on pressure vessels and main line alterations.`;
-  } else if (isDrain) {
-    inspectionReq = `Municipal health and backflow compliance certification for main sewer laterals and trap seals in ${loc.place_name}.`;
-  } else if (isToilet) {
-    inspectionReq = `WaterSense high-efficiency certification and backflow prevention under ${loc.place_name} municipal standards.`;
-  }
+  const utilityName =
+    loc.water_district_verified && loc.water_district_name
+      ? loc.water_district_name
+      : `Local water utility serving ${loc.place_name}`;
 
   const complianceSpecs = {
     utilityDistrict: utilityName,
     hardnessRating: `${loc.water_hardness_ppm} PPM (${loc.water_hardness_desc})`,
     psiStandard: loc.municipal_psi_standard,
-    permitDepartment: permitOffice,
-    inspectionRequirement: inspectionReq
+    permitDepartment: `Local ${loc.place_name} building & permitting office`,
+    inspectionRequirement: `${svcMeta.complianceNote.charAt(0).toUpperCase() + svcMeta.complianceNote.slice(1)} in ${loc.place_name}`,
   };
 
   return {
     waterDynamics,
     housingDiagnostic,
     climateProtocol,
-    complianceSpecs
+    complianceSpecs,
   };
 }

@@ -1,17 +1,17 @@
 import { getDripStates } from "@/lib/data";
 import { AUTHORITY_HUBS } from "@/lib/hubs";
-import { SITE_URL } from "@/lib/config";
+import { LAUNCH_DATE, SITE_URL } from "@/lib/config";
 
 export const revalidate = 0;
 
 export async function GET() {
   const states = await getDripStates();
-  const today = new Date().toISOString().split("T")[0];
+  const lastmod = LAUNCH_DATE || "2026-11-09";
   const urls: string[] = [];
 
   urls.push(`  <url>
     <loc>${SITE_URL}/</loc>
-    <lastmod>${today}</lastmod>
+    <lastmod>${lastmod}</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>`);
@@ -19,7 +19,7 @@ export async function GET() {
   for (const hub of AUTHORITY_HUBS) {
     urls.push(`  <url>
     <loc>${SITE_URL}/${hub.slug}</loc>
-    <lastmod>${today}</lastmod>
+    <lastmod>${lastmod}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>`);
@@ -28,7 +28,7 @@ export async function GET() {
   for (const st of states) {
     urls.push(`  <url>
     <loc>${SITE_URL}/${st.state_code.toLowerCase()}</loc>
-    <lastmod>${today}</lastmod>
+    <lastmod>${lastmod}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>`);

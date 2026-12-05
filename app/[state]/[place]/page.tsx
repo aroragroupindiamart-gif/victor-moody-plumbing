@@ -29,10 +29,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const stateCode = state.toUpperCase();
   const loc = await getLocation(stateCode, place);
   if (!loc) {
-    const realLoc = getLocationBySlugOnly(place);
-    if (realLoc) {
-      permanentRedirect(`/${realLoc.state_code.toLowerCase()}/${realLoc.place_slug}`);
-    }
     return { title: "Not Found" };
   }
 
@@ -58,10 +54,6 @@ export default async function CityPage({ params }: Props) {
   const stateCode = state.toUpperCase();
   let loc = await getLocation(stateCode, place);
   if (!loc) {
-    const realLoc = getLocationBySlugOnly(place);
-    if (realLoc) {
-      permanentRedirect(`/${realLoc.state_code.toLowerCase()}/${realLoc.place_slug}`);
-    }
     notFound();
   }
 
@@ -72,21 +64,36 @@ export default async function CityPage({ params }: Props) {
 
   const cityJsonLd = {
     "@context": "https://schema.org",
-    "@type": SCHEMA_TYPE,
-    name: `${BRAND_NAME} — ${loc.place_name}`,
-    telephone: PHONE_NUMBER,
+    "@type": "Service",
+    name: `${NICHE} Services in ${loc.place_name}, ${stateCode}`,
+    provider: {
+      "@type": "Organization",
+      name: BRAND_NAME,
+      telephone: PHONE_NUMBER,
+      url: SITE_URL,
+    },
     url: `${SITE_URL}/${stateCode.toLowerCase()}/${loc.place_slug}`,
     areaServed: {
       "@type": "City",
       name: loc.place_name,
       containedInPlace: { "@type": "State", name: loc.state_name },
     },
-    openingHours: "Mo-Su 00:00-23:59",
+  };
+
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+      { "@type": "ListItem", position: 2, name: loc.state_name, item: `${SITE_URL}/${stateCode.toLowerCase()}` },
+      { "@type": "ListItem", position: 3, name: loc.place_name, item: `${SITE_URL}/${stateCode.toLowerCase()}/${loc.place_slug}` },
+    ],
   };
 
   return (
     <div style={{ backgroundColor: t.palette.bg, color: t.palette.text, fontFamily: t.font, minHeight: "100vh" }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(cityJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
 
       {/* Announcement Bar */}
       <div
@@ -127,7 +134,7 @@ export default async function CityPage({ params }: Props) {
           </h1>
 
           <p style={{ color: t.palette.muted, fontSize: "1.1rem", lineHeight: 1.7, maxWidth: 720, marginBottom: 32 }}>
-            Our licensed and insured {NICHE_PLURAL.toLowerCase()} in {loc.place_name} are ready to handle any job &mdash; from emergency calls to scheduled maintenance. Fast 30&ndash;45 min response, upfront pricing, 24/7 availability.
+            Our local {NICHE_PLURAL.toLowerCase()} in {loc.place_name} are ready to handle emergency calls and scheduled maintenance with upfront estimates and 24/7 dispatch availability.
           </p>
 
           <div style={{ display: "flex", gap: 16, flexWrap: "wrap", alignItems: "center" }}>
@@ -150,7 +157,7 @@ export default async function CityPage({ params }: Props) {
               ☎ Call {PHONE_NUMBER}
             </a>
             <span style={{ fontSize: "0.85rem", color: t.palette.muted, fontWeight: 600 }}>
-              ✓ 24/7 Available &middot; Zero Dispatch Fee
+              ✓ 24/7 Available &middot; Upfront Written Estimates
             </span>
           </div>
         </div>

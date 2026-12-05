@@ -1,5 +1,5 @@
 import { getDripLocationsByState, getServicesByLocationTier } from "@/lib/data";
-import { SITE_URL } from "@/lib/config";
+import { LAUNCH_DATE, SITE_URL } from "@/lib/config";
 
 export const revalidate = 0;
 
@@ -20,14 +20,14 @@ export async function GET(_req: Request, { params }: Props) {
     return new Response("Not Found", { status: 404 });
   }
 
-  const today = new Date().toISOString().split("T")[0];
+  const lastmod = LAUNCH_DATE || "2026-11-09";
   const tierServicesMap = new Map<number, Awaited<ReturnType<typeof getServicesByLocationTier>>>();
   const urls: string[] = [];
 
   for (const loc of stateLocs) {
     urls.push(`  <url>
     <loc>${SITE_URL}/${stateCode.toLowerCase()}/${loc.place_slug}</loc>
-    <lastmod>${today}</lastmod>
+    <lastmod>${lastmod}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>`);
@@ -41,7 +41,7 @@ export async function GET(_req: Request, { params }: Props) {
     for (const svc of svcs) {
       urls.push(`  <url>
     <loc>${SITE_URL}/${stateCode.toLowerCase()}/${loc.place_slug}/${svc.service_slug}</loc>
-    <lastmod>${today}</lastmod>
+    <lastmod>${lastmod}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>`);

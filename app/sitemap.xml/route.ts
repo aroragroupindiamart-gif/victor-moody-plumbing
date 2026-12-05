@@ -4,17 +4,19 @@ import {
   getServicesByLocationTier,
 } from "@/lib/data";
 import { AUTHORITY_HUBS } from "@/lib/hubs";
-import { SITE_URL } from "@/lib/config";
+import { LAUNCH_DATE, SITE_URL } from "@/lib/config";
 
-export const revalidate = 0; // Fresh on every request
+export const revalidate = 0;
 
 const SINGLE_SITEMAP_THRESHOLD = 45000;
 
 export async function GET() {
-  const dripLocations = await getDripLocations();
-  const today = new Date().toISOString().split("T")[0];
+  const [dripLocations, states] = await Promise.all([
+    getDripLocations(),
+    getDripStates(),
+  ]);
+  const lastmod = LAUNCH_DATE || "2026-11-09";
 
-  // Cache tier service slices so we don't recompute per city
   const tierServicesMap = new Map<number, Awaited<ReturnType<typeof getServicesByLocationTier>>>();
   let totalServiceUrls = 0;
   for (const loc of dripLocations) {
@@ -26,18 +28,14 @@ export async function GET() {
     totalServiceUrls += svcs.length;
   }
 
-  const totalUrls = 1 + AUTHORITY_HUBS.length + totalServiceUrls;
+  const totalUrls = 1 + AUTHORITY_HUBS.length + states.length + dripLocations.length + totalServiceUrls;
 
-  // When unlocked URLs exceed 45,000 (Script A Day-1 or Script B Month 4+),
-  // serve a <sitemapindex> pointing to /sitemap-main.xml + per-state sub-sitemaps
-  // to stay strictly under Google's 50,000-URL / 50MB per-sitemap limit.
   if (totalUrls > SINGLE_SITEMAP_THRESHOLD) {
-    const states = await getDripStates();
     const sitemaps: string[] = [
-      `  <sitemap>\n    <loc>${SITE_URL}/sitemap-main.xml</loc>\n    <lastmod>${today}</lastmod>\n  </sitemap>`,
+      `  <sitemap>\n    <loc>${SITE_URL}/sitemap-main.xml</loc>\n    <lastmod>${lastmod}</lastmod>\n  </sitemap>`,
       ...states.map(
         (st) =>
-          `  <sitemap>\n    <loc>${SITE_URL}/sitemap/${st.state_code.toLowerCase()}.xml</loc>\n    <lastmod>${today}</lastmod>\n  </sitemap>`
+          `  <sitemap>\n    <loc>${SITE_URL}/sitemap/${st.state_code.toLowerCase()}.xml</loc>\n    <lastmod>${lastmod}</lastmod>\n  </sitemap>`
       ),
     ];
 
@@ -58,7 +56,7 @@ ${sitemaps.join("\n")}
 
   urls.push(`  <url>
     <loc>${SITE_URL}/</loc>
-    <lastmod>${today}</lastmod>
+    <lastmod>${lastmod}</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>`);
@@ -66,18 +64,34 @@ ${sitemaps.join("\n")}
   for (const hub of AUTHORITY_HUBS) {
     urls.push(`  <url>
     <loc>${SITE_URL}/${hub.slug}</loc>
-    <lastmod>${today}</lastmod>
+    <lastmod>${lastmod}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>`);
   }
 
+  for (const st of states) {
+    urls.push(`  <url>
+    <loc>${SITE_URL}/${st.state_code.toLowerCase()}</loc>
+    <lastmod>${lastmod}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>`);
+  }
+
   for (const loc of dripLocations) {
+    urls.push(`  <url>
+    <loc>${SITE_URL}/${loc.state_code.toLowerCase()}/${loc.place_slug}</loc>
+    <lastmod>${lastmod}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>`);
+
     const svcs = tierServicesMap.get(loc.tier) ?? [];
     for (const svc of svcs) {
       urls.push(`  <url>
     <loc>${SITE_URL}/${loc.state_code.toLowerCase()}/${loc.place_slug}/${svc.service_slug}</loc>
-    <lastmod>${today}</lastmod>
+    <lastmod>${lastmod}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>`);

@@ -3,12 +3,13 @@ import Script from "next/script";
 import "./globals.css";
 import {
   BRAND_NAME, NICHE, PHONE_NUMBER, PHONE_TEL,
-  GA_ID, ADSENSE_ID, GSC_TOKEN,
+  GA_ID, ADSENSE_ID, GSC_TOKEN, SITE_URL,
 } from "@/lib/config";
 import StickyNav from "@/components/StickyNav";
 import MobileStickyBar from "@/components/MobileStickyBar";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL.startsWith("http") ? SITE_URL : `https://${SITE_URL}`),
   title: `${BRAND_NAME} — Local ${NICHE}`,
   description: `${BRAND_NAME} connects you with trusted local ${NICHE.toLowerCase()} professionals across the US. 24/7 service. Call ${PHONE_NUMBER} now.`,
   ...(GSC_TOKEN ? { verification: { google: GSC_TOKEN } } : {}),

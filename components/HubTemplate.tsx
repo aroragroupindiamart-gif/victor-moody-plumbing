@@ -205,7 +205,7 @@ export default function HubTemplate({
               Verified Wave-1 Metro Coverage Areas
             </h2>
             <p style={{ color: "#94A3B8", fontSize: "1rem", maxWidth: 640, margin: "0 auto" }}>
-              Direct access to licensed, verified diagnostic plumbers across our core Arizona and California service zones.
+              Direct access to local diagnostic specialists across active US service areas.
             </p>
           </div>
 

@@ -24,9 +24,9 @@ export default function ErrorBoundary({
   return (
     <div style={{ minHeight: "100vh", backgroundColor: "#0B1220", color: "#F8FAFC", display: "flex", alignItems: "center", justifyContent: "center", padding: "24px", fontFamily: "system-ui, -apple-system, sans-serif" }}>
       <div style={{ maxWidth: 500, textAlign: "center" }}>
-        <h1 style={{ fontSize: "2rem", fontWeight: 900, marginBottom: 12 }}>24/7 Emergency Dispatch Active</h1>
+        <h1 style={{ fontSize: "2rem", fontWeight: 900, marginBottom: 12 }}>Page Temporarily Unavailable</h1>
         <p style={{ color: "#CBD5E1", marginBottom: 24, lineHeight: 1.6 }}>
-          Our network dispatch coordinators are on standby 24 hours a day. Call immediately for verified local technician dispatch.
+          We encountered a temporary issue loading this page. Please retry or call our dispatch desk directly for assistance.
         </p>
         <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
           <a

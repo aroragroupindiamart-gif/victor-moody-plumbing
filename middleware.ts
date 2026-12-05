@@ -13,12 +13,11 @@ export function middleware(request: NextRequest) {
     return new NextResponse(null, { status: 404 });
   }
 
-  // Sitemap aliases to bypass Google Search Console cached sitemap index records
-  if (
-    pathname === "/sitemap_v2.xml" ||
-    pathname === "/sitemap-fresh.xml"
-  ) {
-    return NextResponse.rewrite(new URL("/sitemap.xml", request.url));
+  // Normalize uppercase state/city paths (e.g. /TX/austin -> /tx/austin) with 308 permanent redirect
+  if (/^\/[A-Z]{2}(\/|$)/.test(pathname)) {
+    const lowerUrl = new URL(request.url);
+    lowerUrl.pathname = pathname.toLowerCase();
+    return NextResponse.redirect(lowerUrl, 308);
   }
 
   // Intercept crawler artifacts: /&, /$, /{state}/{city}, or any un-interpolated template variables

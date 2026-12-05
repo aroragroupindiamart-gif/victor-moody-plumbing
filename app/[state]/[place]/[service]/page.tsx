@@ -70,14 +70,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const stateCode = state.toUpperCase();
   const [loc, svc] = await Promise.all([getLocation(stateCode, place), getService(serviceSlug)]);
-  if (!loc) {
-    const realLoc = getLocationBySlugOnly(place);
-    if (realLoc && svc) {
-      permanentRedirect(`/${realLoc.state_code.toLowerCase()}/${realLoc.place_slug}/${svc.service_slug}`);
-    }
+  if (!loc || !svc) {
     return { title: "Not Found" };
   }
-  if (!svc) return { title: "Not Found" };
 
   const isAllowed = await isLocationAndServiceAllowed(stateCode, place, serviceSlug);
   const title       = `${svc.service_name} in ${loc.place_name}, ${stateCode}`.slice(0, 60);
@@ -190,14 +185,7 @@ export default async function ServicePage({ params }: Props) {
   const stateCode = state.toUpperCase();
 
   let [loc, svc] = await Promise.all([getLocation(stateCode, place), getService(serviceSlug)]);
-  if (!loc) {
-    const realLoc = getLocationBySlugOnly(place);
-    if (realLoc && svc) {
-      permanentRedirect(`/${realLoc.state_code.toLowerCase()}/${realLoc.place_slug}/${svc.service_slug}`);
-    }
-    notFound();
-  }
-  if (!svc) notFound();
+  if (!loc || !svc) notFound();
 
   const [siblings, nearby] = await Promise.all([
     getSiblingServices(loc.id, svc.id, 5),
@@ -213,7 +201,7 @@ export default async function ServicePage({ params }: Props) {
   const did = getDidForService(svc.service_slug);
 
   // Generate real, data-driven local engineering narratives
-  const narratives = generateLocalNarratives(loc, svc);
+  const narratives = generateLocalNarratives(loc, svc, CONTENT_SALT);
 
   const serviceJsonLd = {
     "@context": "https://schema.org",
@@ -276,8 +264,9 @@ export default async function ServicePage({ params }: Props) {
         rating={0}
         reviewCount={0}
         responseTime="Prompt Dispatch"
-        licenseNo="State Licensed & Insured"
+        licenseNo={process.env.NEXT_PUBLIC_LICENSE_NO || ""}
         brandName={BRAND_NAME}
+        faqs={faqs}
       />
 
       {/* Local Infrastructure & Engineering Diagnostics Section */}

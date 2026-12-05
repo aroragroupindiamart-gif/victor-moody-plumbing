@@ -77,9 +77,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function StateOrHubPage({ params }: Props) {
   const { state } = await params;
 
-  // 1. Check if Hub Alias -> 301 Redirect to canonical spec slug
+  // 1. Check if Hub Alias -> 308 Permanent Redirect to canonical spec slug
   if (HUB_ALIASES[state]) {
-    redirect(`/${HUB_ALIASES[state]}`);
+    permanentRedirect(`/${HUB_ALIASES[state]}`);
   }
 
   // 2. Check if authority hub
@@ -99,26 +99,39 @@ export default async function StateOrHubPage({ params }: Props) {
     notFound();
   }
 
-  const allStateLocations = await getLocationsByState(stateCode);
-  const displayLocations = drippedLocations.length > 0 ? drippedLocations : allStateLocations.slice(0, 10);
+  const displayLocations = drippedLocations;
   const t = (tokens as Record<string, any>)[ACTIVE_CONCEPT] || tokens.dispatch;
 
   const stateJsonLd = {
     "@context": "https://schema.org",
-    "@type": SCHEMA_TYPE,
-    name: `${BRAND_NAME} — ${stateRow.state_name}`,
-    telephone: PHONE_NUMBER,
+    "@type": "Service",
+    name: `${NICHE} Services in ${stateRow.state_name}`,
+    provider: {
+      "@type": "Organization",
+      name: BRAND_NAME,
+      telephone: PHONE_NUMBER,
+      url: SITE_URL,
+    },
     url: `${SITE_URL}/${stateCode.toLowerCase()}`,
     areaServed: {
       "@type": "State",
       name: stateRow.state_name,
     },
-    openingHours: "Mo-Su 00:00-23:59",
+  };
+
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+      { "@type": "ListItem", position: 2, name: stateRow.state_name, item: `${SITE_URL}/${stateCode.toLowerCase()}` },
+    ],
   };
 
   return (
     <div style={{ backgroundColor: t.palette.bg, color: t.palette.text, fontFamily: t.font, minHeight: "100vh" }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(stateJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
 
       {/* Announcement Bar */}
       <div

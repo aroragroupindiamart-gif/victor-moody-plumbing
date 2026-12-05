@@ -1,6 +1,6 @@
 import locationsRaw from "./data/locations-enriched.json" with { type: "json" };
 import servicesRaw from "./data/services.json" with { type: "json" };
-import { DRIP_MODE, LAUNCH_DATE } from "./config";
+import { DRIP_MODE, GEO_SCOPE, LAUNCH_DATE } from "./config";
 
 export interface Service {
   id: number;
@@ -58,9 +58,10 @@ export const DATA_SOURCES = {
   water_district_unverified: "Modelled Regional Utility",
 };
 
+const CURRENT_YEAR = 2026;
 const ALL_LOCATIONS = (locationsRaw as unknown as Location[]).map((l) => ({
   ...l,
-  median_home_age: l.median_home_age ?? l.median_home_year,
+  median_home_age: Math.max(1, CURRENT_YEAR - (l.median_home_year || 1980)),
   data_sources: {
     median_home_year: DATA_SOURCES.median_home_year,
     water_hardness: DATA_SOURCES.water_hardness,
@@ -73,8 +74,13 @@ const ALL_LOCATIONS = (locationsRaw as unknown as Location[]).map((l) => ({
 }));
 const ALL_SERVICES  = servicesRaw  as unknown as Service[];
 
-// Sort all US locations by population descending (Tier 1 Metro Priority)
-const POPULATION_SORTED_LOCATIONS = ALL_LOCATIONS.slice().sort(
+// Sort active locations (optionally scoped by NEXT_PUBLIC_GEO_SCOPE) by population descending
+const SCOPED_LOCATIONS =
+  GEO_SCOPE.length > 0
+    ? ALL_LOCATIONS.filter((l) => GEO_SCOPE.includes(l.state_code))
+    : ALL_LOCATIONS;
+
+const POPULATION_SORTED_LOCATIONS = SCOPED_LOCATIONS.slice().sort(
   (a, b) => b.population - a.population || a.place_name.localeCompare(b.place_name)
 );
 
@@ -195,7 +201,8 @@ export async function isServiceAllowedForTier(serviceId: number, locationTier: n
 export async function getSiblingServices(locationId: number, serviceId: number, limit = 5): Promise<Service[]> {
   const loc = locationById.get(locationId);
   if (!loc) return [];
-  const pool = ALL_SERVICES.filter((s) => s.id !== serviceId);
+  const allowed = await getServicesByLocationTier(loc.tier);
+  const pool = allowed.filter((s) => s.id !== serviceId);
   return pool
     .slice()
     .sort((a, b) => shuffleKey(a.id, locationId) - shuffleKey(b.id, locationId))
@@ -203,10 +210,9 @@ export async function getSiblingServices(locationId: number, serviceId: number, 
 }
 
 export async function getNearbyLocations(locationId: number, stateCode: string, limit = 3): Promise<Location[]> {
-  return ALL_LOCATIONS.filter(
-    (l) => l.state_code === stateCode && l.id !== locationId
-  )
-    .sort((a, b) => b.population - a.population)
+  const drippedInState = await getDripLocationsByState(stateCode);
+  return drippedInState
+    .filter((l) => l.id !== locationId)
     .slice(0, limit);
 }
 

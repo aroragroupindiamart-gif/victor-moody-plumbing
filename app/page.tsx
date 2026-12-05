@@ -24,12 +24,10 @@ export default async function HomePage() {
 
   const orgJsonLd = {
     "@context": "https://schema.org",
-    "@type": SCHEMA_TYPE,
+    "@type": "Organization",
     name: BRAND_NAME,
     telephone: PHONE_NUMBER,
     url: SITE_URL,
-    openingHours: "Mo-Su 00:00-23:59",
-    areaServed: { "@type": "Country", name: "United States" },
   };
 
   const websiteJsonLd = {

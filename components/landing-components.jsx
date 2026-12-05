@@ -337,9 +337,9 @@ export function TechnicianCard({
       <div className="text-sm">
         <h3 className="text-base font-extrabold text-[#0F2A44]">{name}</h3>
         <ul className="mt-1 space-y-1 font-semibold text-[#3D5A76]">
-          <li>✓ Background-checked &amp; ID-verified</li>
-          <li>✓ Licensed{licenseNo ? (licenseNo.startsWith("State") ? ` (${licenseNo})` : ` — No. ${licenseNo}`) : ""} · Serving {city}</li>
-          <li>✓ You get their photo &amp; ETA by text before arrival</li>
+          <li>✓ Verified local specialist dispatch</li>
+          <li>✓ {licenseNo ? `Licensed — No. ${licenseNo}` : "Qualified local plumbing service"} · Serving {city}</li>
+          <li>✓ Arrival window confirmed by dispatch</li>
         </ul>
       </div>
     </article>
@@ -363,7 +363,7 @@ export function ReviewCard({ name, service, date, stars = 5, text, className = "
 /** 3-step journey: Dispatch → Diagnostic & Upfront Quote → Repair + Warranty */
 export function JourneyStepper({ phone, phoneHref, accent = "#0F766E" }) {
   const steps = [
-    { n: "1", t: "Immediate Dispatch", d: "Call once. A local tech is dispatched and you get a photo + ETA by text.", cta: true },
+    { n: "1", t: "Immediate Dispatch", d: "Call once. A local technician is assigned and dispatch confirms your arrival window.", cta: true },
     { n: "2", t: "On-Site Diagnostic & Upfront Quote", d: "We find the cause, show you the problem, and give a written upfront price before any work." },
     { n: "3", t: "Same-Day Repair with Warranty", d: "Most emergencies fixed on the spot, from a fully stocked van — backed by a workmanship warranty." },
   ];
@@ -461,9 +461,9 @@ export function FinalCtaBand({ city, service, phone, phoneHref, dark = true }) {
 export function DispatchCommandPage(rawProps) {
   const p = withDefaults(rawProps);
   const t = tokens.dispatch;
-  const faqs = defaultFaqs(p).slice(0, 3);
+  const faqs = Array.isArray(p.faqs) && p.faqs.length > 0 ? p.faqs : defaultFaqs(p);
   return (
-    <main style={{ fontFamily: t.font, backgroundColor: t.palette.bg, color: t.palette.text }} className="min-h-screen pb-24 sm:pb-0">
+    <div style={{ fontFamily: t.font, backgroundColor: t.palette.bg, color: t.palette.text }} className="min-h-screen pb-24 sm:pb-0">
       <DispatchTopBar {...p} />
       <section className="mx-auto max-w-6xl px-4 pt-8 sm:pt-12">
         <p className="font-mono text-xs font-bold uppercase tracking-[0.22em] text-red-400">● Dispatch open — {p.city}, {p.stateCode}</p>
@@ -487,7 +487,7 @@ export function DispatchCommandPage(rawProps) {
           {/* Response timeline */}
           <ol className="mt-6 grid grid-cols-3 gap-2 text-center text-xs font-bold text-slate-300" aria-label="What happens after you call">
             <li className="rounded-lg bg-white/5 px-2 py-3">1 · CALL<br /><span className="font-semibold text-slate-400">Answered live, 24/7</span></li>
-            <li className="rounded-lg bg-white/5 px-2 py-3">2 · DISPATCH<br /><span className="font-semibold text-slate-400">Photo + ETA by text</span></li>
+            <li className="rounded-lg bg-white/5 px-2 py-3">2 · DISPATCH<br /><span className="font-semibold text-slate-400">Arrival window confirmed</span></li>
             <li className="rounded-lg bg-white/5 px-2 py-3">3 · ARRIVE<br /><span className="font-semibold text-slate-400">Upfront quote first</span></li>
           </ol>
         </div>
@@ -511,7 +511,7 @@ export function DispatchCommandPage(rawProps) {
       </section>
       <FinalCtaBand {...p} />
       <StickyCallBar {...p} accent={t.palette.accent} />
-    </main>
+    </div>
   );
 }
 
@@ -525,7 +525,7 @@ export function CredentialPremiumPage(rawProps) {
   const p = withDefaults(rawProps);
   const t = tokens.credential;
   return (
-    <main style={{ fontFamily: t.font, color: t.palette.text }} className="min-h-screen bg-white pb-24 sm:pb-0">
+    <div style={{ fontFamily: t.font, color: t.palette.text }} className="min-h-screen bg-white pb-24 sm:pb-0">
       <DispatchTopBar {...p} dark={false} />
       <CredentialBand licenseNo={p.licenseNo} rating={p.rating} reviewCount={p.reviewCount} />
       <section className="mx-auto max-w-6xl px-4 pt-10 sm:pt-14">
@@ -572,11 +572,11 @@ export function CredentialPremiumPage(rawProps) {
       </section>
       <section className="mx-auto max-w-6xl px-4 py-12">
         <SectionHeading eyebrow="Before you book" title="Common questions" />
-        <FaqAccordion faqs={defaultFaqs(p).slice(0, 3)} className="mt-4" />
+        <FaqAccordion faqs={Array.isArray(p.faqs) && p.faqs.length > 0 ? p.faqs : defaultFaqs(p)} className="mt-4" />
       </section>
       <FinalCtaBand {...p} dark={false} />
       <StickyCallBar {...p} accent={t.palette.accent} />
-    </main>
+    </div>
   );
 }
 
@@ -590,7 +590,7 @@ export function GuidedJourneyPage(rawProps) {
   const p = withDefaults(rawProps);
   const t = tokens.journey;
   return (
-    <main style={{ fontFamily: "'Inter', system-ui, sans-serif", backgroundColor: t.palette.bg, color: t.palette.text }} className="min-h-screen pb-24 sm:pb-0">
+    <div style={{ fontFamily: "'Inter', system-ui, sans-serif", backgroundColor: t.palette.bg, color: t.palette.text }} className="min-h-screen pb-24 sm:pb-0">
       <DispatchTopBar {...p} />
       <section className="mx-auto max-w-6xl px-4 pt-10 sm:pt-14">
         <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#0F766E]">Here is exactly what happens next</p>
@@ -626,11 +626,11 @@ export function GuidedJourneyPage(rawProps) {
       </section>
       <section className="mx-auto max-w-6xl px-4 pb-12">
         <SectionHeading eyebrow="FAQ" title="Homeowner emergency questions, answered" sub="Costs, arrival times, licensing, after-hours charges and what to do first." />
-        <FaqAccordion faqs={defaultFaqs(p)} className="mt-4" />
+        <FaqAccordion faqs={Array.isArray(p.faqs) && p.faqs.length > 0 ? p.faqs : defaultFaqs(p)} className="mt-4" />
       </section>
       <FinalCtaBand {...p} />
       <StickyCallBar {...p} accent={t.palette.accent} />
-    </main>
+    </div>
   );
 }
 
@@ -647,7 +647,7 @@ export function HyperlocalProofPage(rawProps) {
   // Placeholder chips — replace with the real neighborhoods for this city.
   const neighborhoods = rawProps.neighborhoods || [`Downtown ${p.city}`, `Greater ${p.city}`, `${p.city} surrounding areas`];
   return (
-    <main style={{ fontFamily: t.font, backgroundColor: t.palette.bg, color: t.palette.text }} className="min-h-screen pb-24 sm:pb-0">
+    <div style={{ fontFamily: t.font, backgroundColor: t.palette.bg, color: t.palette.text }} className="min-h-screen pb-24 sm:pb-0">
       <DispatchTopBar {...p} />
       <section className="mx-auto max-w-6xl px-4 pt-10 sm:pt-14">
         <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#166534]">{p.city}, {p.state} · Local, not a call centre</p>
@@ -694,12 +694,12 @@ export function HyperlocalProofPage(rawProps) {
         <TriageCard {...p} />
         <div>
           <SectionHeading eyebrow="Quick answers" title={`${p.city} FAQ`} />
-          <FaqAccordion faqs={defaultFaqs(p).slice(0, 3)} className="mt-4" />
+          <FaqAccordion faqs={Array.isArray(p.faqs) && p.faqs.length > 0 ? p.faqs : defaultFaqs(p)} className="mt-4" />
         </div>
       </section>
       <FinalCtaBand {...p} />
       <StickyCallBar {...p} accent={t.palette.accent} />
-    </main>
+    </div>
   );
 }
 
@@ -713,7 +713,7 @@ export function OneThumbSpeedPage(rawProps) {
   const p = withDefaults(rawProps);
   const t = tokens.onethumb;
   return (
-    <main style={{ fontFamily: t.font, color: t.palette.text }} className="min-h-screen bg-white">
+    <div style={{ fontFamily: t.font, color: t.palette.text }} className="min-h-screen bg-white">
       <div className="mx-auto flex max-w-3xl items-center justify-between px-4 py-3 text-sm font-extrabold">
         <span>{p.brandName || "Premier Emergency Plumbing"}</span>
         <span className="inline-flex items-center gap-1.5 font-bold text-[#3F4756]">
@@ -740,7 +740,7 @@ export function OneThumbSpeedPage(rawProps) {
         </ul>
       </section>
       <section className="mx-auto max-w-3xl px-4 py-10">
-        <FaqAccordion faqs={defaultFaqs(p).slice(0, 3)} />
+        <FaqAccordion faqs={Array.isArray(p.faqs) && p.faqs.length > 0 ? p.faqs : defaultFaqs(p)} />
         <div className="mt-6">
           <TapToCallButton {...p} style={{ backgroundColor: t.palette.accent, color: "#fff", minHeight: 64 }}
             className="w-full !rounded-2xl text-xl" label={`☎ Call ${p.phone}`} dark />
@@ -750,7 +750,7 @@ export function OneThumbSpeedPage(rawProps) {
           In an emergency, shut off your main water valve first, then call.
         </p>
       </section>
-    </main>
+    </div>
   );
 }
 

@@ -69,7 +69,7 @@ export const tokens: Record<string, ConceptToken> = {
       gold: "#B45309",
       line: "#DDD2C2",
     },
-    font: "'Source Serif 4', Georgia, serif / 'Inter', system-ui, sans-serif",
+    font: "'Source Serif 4', Georgia, serif",
     cta: { minHeight: 56, mobile: "w-full", stickyBar: true, radius: "rounded-2xl" },
   },
   hyperlocal: {
