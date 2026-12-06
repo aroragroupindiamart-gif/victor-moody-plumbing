@@ -159,7 +159,7 @@ export default async function HomePage() {
             {[
               { step: "01", title: "Call Our Dispatch Center", desc: `Call ${PHONE_NUMBER}. A live local dispatcher answers 24/7 &mdash; never an overseas bot.` },
               { step: "02", title: "Technician Dispatched", desc: "The closest available licensed technician rolls to your address with a fully equipped vehicle." },
-              { step: "03", title: "Approved & Fixed", desc: "You approve a written quote before any work starts. 100% satisfaction guaranteed." },
+              { step: "03", title: "Approved & Fixed", desc: "You review and approve a clear written quote before any work starts." },
             ].map((item) => (
               <div key={item.step} style={{ display: "flex", gap: 16 }}>
                 <div style={{ fontSize: "2.2rem", fontWeight: 900, color: t.palette.accent, lineHeight: 1, minWidth: 48 }}>

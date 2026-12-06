@@ -277,8 +277,8 @@ const BADGES = [
   { icon: "🛡", label: "Licensed" },
   { icon: "✓", label: "Bonded" },
   { icon: "✓", label: "Insured" },
-  { icon: "◈", label: "Upfront Pricing Guarantee" },
-  { icon: "✕", label: "Zero Hidden Fees" },
+  { icon: "◈", label: "Upfront Written Estimates" },
+  { icon: "✓", label: "Clear Scope Before Work" },
 ];
 
 /**
@@ -310,13 +310,13 @@ export function TrustBadgeRow({ licenseNo = "", verifyHref = "", className = "" 
 /** Full-width credential band — for the trust-first concept. */
 export function CredentialBand({ licenseNo = "", verifyHref = "", rating, reviewCount }) {
   return (
-    <section aria-label="Licensed, bonded and insured" className="border-y border-[#CBDCEC] bg-[#F1F6FB]">
+    <section aria-label="Service credentials and estimates" className="border-y border-[#CBDCEC] bg-[#F1F6FB]">
       <div className="mx-auto grid max-w-6xl gap-4 px-4 py-5 sm:grid-cols-3">
-        <div><p className="font-extrabold text-[#0F2A44]">Licensed, Bonded &amp; Insured</p>
-          <p className="text-sm text-[#3D5A76]">{licenseNo ? (licenseNo.startsWith("State") ? licenseNo : `Licence No. ${licenseNo}`) : "Credentials shown on arrival & on your quote"}{verifyHref ? <> · <a className={`underline ${focusRing}`} href={verifyHref}>Verify</a></> : null}</p></div>
-        <div><p className="font-extrabold text-[#0F2A44]">Upfront Pricing Guarantee</p>
-          <p className="text-sm text-[#3D5A76]">Written quote before work starts. The price agreed is the price you pay.</p></div>
-        <div><p className="font-extrabold text-[#0F2A44]">Zero Hidden Fees</p>
+        <div><p className="font-extrabold text-[#0F2A44]">{licenseNo ? "Verified State License" : "Qualified Local Service"}</p>
+          <p className="text-sm text-[#3D5A76]">{licenseNo ? `Licence No. ${licenseNo}` : "Credentials shown on arrival & on your quote"}{verifyHref ? <> · <a className={`underline ${focusRing}`} href={verifyHref}>Verify</a></> : null}</p></div>
+        <div><p className="font-extrabold text-[#0F2A44]">Upfront Written Estimates</p>
+          <p className="text-sm text-[#3D5A76]">Written quote reviewed before work starts.</p></div>
+        <div><p className="font-extrabold text-[#0F2A44]">Clear Scope Before Work</p>
           <RatingSummary rating={rating} reviewCount={reviewCount} className="text-[#0F2A44]" /></div>
       </div>
     </section>
@@ -432,7 +432,7 @@ export function FaqAccordion({ faqs, className = "" }) {
 export const defaultFaqs = ({ city, phone, responseTime }) => [
   { q: `How much does an emergency plumber cost in ${city}?`, a: `It depends on the job. You get a written, upfront quote after an on-site diagnostic — before any work begins. No hidden fees, and no extra charge for nights or weekends. Call ${phone} for a quote.` },
   { q: `How quickly can a plumber arrive in ${city}?`, a: responseTime && responseTime !== "—" ? `Average response time in ${city} is currently ${responseTime}. Emergency calls are answered 24/7.` : `Emergency calls in ${city} are answered 24/7 and dispatched as fast as possible — call for a live ETA.` },
-  { q: `Are your plumbers licensed in ${city}?`, a: `Yes — technicians serving ${city} are licensed, bonded and insured in line with state and local regulations. Credentials are shown on arrival and on your quote.` },
+  { q: `What credentials do your plumbers in ${city} hold?`, a: `Technicians serving ${city} operate in accordance with state and local trade regulations and provide clear written estimates before work starts.` },
   { q: `Do you offer 24/7 emergency service?`, a: `Yes — 24 hours a day, 7 days a week, including weekends and holidays, with no extra after-hours charge.` },
   { q: `What should I do before the plumber arrives?`, a: `Shut off the main water valve if you can, clear the work area, and see the "Do this right now" checklist above. Dispatch can walk you through it on the call.` },
 ];
@@ -496,7 +496,7 @@ export function DispatchCommandPage(rawProps) {
         {[["24/7 Service", "Around the clock — no extra charge for nights or weekends."],
           ["Rapid Response", `Most ${p.city} calls dispatched within the hour.`],
           [`${p.city}-Wide`, `All neighborhoods across ${p.city} and surrounding areas.`],
-          ["Licensed & Insured", "Licensed, bonded, with comprehensive liability insurance."]
+          ["Qualified Service", "Code-compliant work by experienced local technicians."]
         ].map(([h, d]) => (
           <article key={h} className="rounded-2xl p-5" style={{ backgroundColor: t.palette.surface }}>
             <h2 className="font-extrabold">{h}</h2><p className="mt-1 text-sm leading-relaxed text-slate-300">{d}</p>
@@ -534,7 +534,7 @@ export function CredentialPremiumPage(rawProps) {
           {p.service} in {p.city}, {p.stateCode} — priced upfront, done right.
         </h1>
         <p className="mt-4 max-w-2xl text-lg leading-relaxed text-[#3D5A76]">
-          A calm, professional fix for a stressful problem. Written quote before work starts, a verified technician, and zero hidden fees.
+          A calm, professional fix for a stressful problem. Written quote before work starts and clear upfront scope.
         </p>
         <div className="mt-5 flex flex-wrap items-center gap-4">
           <TapToCallButton {...p} style={{ backgroundColor: t.palette.accent, color: "#fff" }} className={t.cta.radius} sublabel="Free estimate on major jobs" dark />
@@ -564,8 +564,8 @@ export function CredentialPremiumPage(rawProps) {
       </section>
       <section aria-label="Our guarantee" className="bg-[#0F2A44] text-white">
         <div className="mx-auto grid max-w-6xl gap-4 px-4 py-8 text-center sm:grid-cols-3">
-          {[["Upfront Pricing Guarantee", "Written quote first. Approved by you."],
-            ["Zero Hidden Fees", "No after-hours, weekend or 'surprise' charges."],
+          {[["Upfront Written Estimates", "Written quote first. Approved by you."],
+            ["Clear Scope Before Work", "Same standard rates nights & weekends."],
             ["Warranty-Backed Work", "Same-day repair, workmanship guaranteed."]
           ].map(([h, d]) => <div key={h}><p className="font-extrabold">{h}</p><p className="mt-1 text-sm text-slate-300">{d}</p></div>)}
         </div>
@@ -734,8 +734,8 @@ export function OneThumbSpeedPage(rawProps) {
         <div className="mt-4 flex justify-center"><RatingSummary rating={p.rating} reviewCount={p.reviewCount} /></div>
         <ResponseTimeIndicator responseTime={p.responseTime} className="mt-3 border-slate-200 bg-slate-50" />
         <ul className="mx-auto mt-8 grid max-w-lg gap-2 text-left font-bold" aria-label="Why call">
-          <li className="rounded-xl bg-slate-50 px-4 py-3">✓ Licensed, bonded &amp; insured{p.licenseNo ? ` — No. ${p.licenseNo}` : ""}</li>
-          <li className="rounded-xl bg-slate-50 px-4 py-3">✓ Upfront written quote — zero hidden fees</li>
+          <li className="rounded-xl bg-slate-50 px-4 py-3">✓ {p.licenseNo ? `Licensed — No. ${p.licenseNo}` : "Qualified local plumbing specialists"}</li>
+          <li className="rounded-xl bg-slate-50 px-4 py-3">✓ Upfront written quote before work starts</li>
           <li className="rounded-xl bg-slate-50 px-4 py-3">✓ Same-day repair, warranty-backed</li>
         </ul>
       </section>

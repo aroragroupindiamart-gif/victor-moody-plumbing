@@ -15,7 +15,7 @@ import {
 } from "@/lib/config";
 import { selectVariant } from "@/lib/spintax";
 import { CONTENT_PACK, renderTemplate } from "@/lib/content";
-import { generateLocalNarratives } from "@/lib/narrative";
+import { generateLocalNarratives, formatAdminUnit } from "@/lib/narrative";
 import Footer from "@/components/Footer";
 import {
   DispatchCommandPage,
@@ -161,8 +161,8 @@ function faqItems(svcName: string, cityName: string, keywords: string[], locId: 
       a: renderTemplate(selectVariant(CONTENT_PACK.faqArrivalAnswers, locId, svcId + 1, CONTENT_SALT), vars),
     },
     {
-      q: `Are your ${NICHE_PLURAL.toLowerCase()} licensed in ${cityName}?`,
-      a: `Yes. All of our ${NICHE_PLURAL.toLowerCase()} serving ${cityName} are fully licensed, bonded, and insured in accordance with state and local regulations.`,
+      q: `What credentials do your ${NICHE_PLURAL.toLowerCase()} in ${cityName} hold?`,
+      a: `Our ${NICHE_PLURAL.toLowerCase()} serving ${cityName} operate in accordance with applicable state and local trade regulations and provide clear written estimates before work begins.`,
     },
     {
       q: `Do you offer 24/7 ${svcName.toLowerCase()} in ${cityName}?`,
@@ -209,7 +209,7 @@ export default async function ServicePage({ params }: Props) {
     "@context": "https://schema.org",
     "@type": SCHEMA_TYPE,
     name: `${BRAND_NAME} — ${svc.service_name}`,
-    description: `Professional ${svc.service_name.toLowerCase()} in ${loc.place_name}, ${loc.state_name}. Licensed and insured. Available 24/7.`,
+    description: `Professional ${svc.service_name.toLowerCase()} in ${loc.place_name}, ${loc.state_name}. Available 24/7 for emergency dispatch.`,
     telephone: did.number,
     url: canonicalUrl,
     areaServed: {
@@ -282,7 +282,7 @@ export default async function ServicePage({ params }: Props) {
               {svc.service_name} in {loc.place_name}, {stateCode}: Regional Standards & Diagnostics
             </h2>
             <p style={{ fontSize: "1rem", lineHeight: 1.6, color: activeTokens.palette.muted, maxWidth: 880 }}>
-              Delivering code-compliant, durable {svc.service_name.toLowerCase()} in {loc.place_name} demands precision knowledge of local municipal water chemistry, regional climate loads, and neighborhood building eras. Here is the operational data our technicians follow when servicing properties across {loc.county_name} County.
+              Delivering code-compliant, durable {svc.service_name.toLowerCase()} in {loc.place_name} demands precision knowledge of local municipal water chemistry, regional climate loads, and neighborhood building eras. Here is the operational data our technicians follow when servicing properties across {formatAdminUnit(loc)}.
             </p>
           </div>
 

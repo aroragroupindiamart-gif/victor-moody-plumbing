@@ -3,9 +3,9 @@ import type { Location, Service } from "./data";
 export type EnrichedLocation = Location;
 export type ServiceItem = Service;
 
-function formatAdminUnit(loc: EnrichedLocation): string {
+export function formatAdminUnit(loc: EnrichedLocation): string {
   const name = (loc.county_name || "").trim();
-  if (/parish$|borough$|county$|census area$|municipality$/i.test(name)) return name;
+  if (/\bparish$|\bborough$|\bcounty$|\bcensus area$|\bmunicipality$/i.test(name)) return name;
   if (loc.state_code === "LA") return `${name} Parish`;
   if (loc.state_code === "AK") return `${name} Borough`;
   return `${name} County`;
