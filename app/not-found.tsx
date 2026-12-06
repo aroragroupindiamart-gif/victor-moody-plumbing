@@ -3,7 +3,7 @@ import { BRAND_NAME, PHONE_NUMBER, PHONE_TEL } from "@/lib/config";
 
 export default function NotFound() {
   return (
-    <main
+    <div
       style={{
         minHeight: "85vh",
         display: "flex",
@@ -188,6 +188,6 @@ export default function NotFound() {
           </div>
         </div>
       </div>
-    </main>
+    </div>
   );
 }

@@ -71,7 +71,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const canonicalUrl = `${SITE_URL}/${stateCode.toLowerCase()}`;
   return {
     title: `${NICHE} in ${stateRow.state_name} | ${BRAND_NAME}`,
-    description: `Find licensed ${NICHE_PLURAL.toLowerCase()} across ${stateRow.state_name}. Browse top metro locations with 24/7 service. Call ${PHONE_NUMBER}.`,
+    description: `Find local ${NICHE_PLURAL.toLowerCase()} across ${stateRow.state_name}. Browse top metro locations with 24/7 service. Call ${PHONE_NUMBER}.`,
     alternates: { canonical: canonicalUrl },
     openGraph: { url: canonicalUrl },
   };
@@ -176,7 +176,7 @@ export default async function StateOrHubPage({ params }: Props) {
           </h1>
 
           <p style={{ color: t.palette.muted, fontSize: "1.1rem", lineHeight: 1.7, maxWidth: 720, marginBottom: 32 }}>
-            Browse our network of licensed, insured {NICHE_PLURAL.toLowerCase()} serving cities across {stateRow.state_name}. Available 24 hours a day, 7 days a week with rapid on-site dispatch.
+            Browse our network of local {NICHE_PLURAL.toLowerCase()} serving cities across {stateRow.state_name}. Available 24 hours a day, 7 days a week for emergency dispatch.
           </p>
 
           <div style={{ display: "flex", gap: 16, flexWrap: "wrap", alignItems: "center" }}>

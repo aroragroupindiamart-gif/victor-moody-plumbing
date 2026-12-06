@@ -5,7 +5,7 @@ import {
   getLocation, getLocationBySlugOnly, getService,
   getSiblingServices, getNearbyLocations,
   isLocationAndServiceAllowed,
-  getAllLocations, getAllServices,
+  getAllLocations, getScopedLocations, getAllServices,
   getDripLocations, getDripServices,
 } from "@/lib/data";
 import {
@@ -42,10 +42,9 @@ const CONCEPT_MAP: Record<string, any> = {
 };
 
 export async function generateStaticParams() {
-  // Static-First: Pre-render top 50 major metros x 10 core services (500 static money pages)
-  // Hard-capped so build never exceeds 35s or memory limits on Cloudflare / GitHub Actions
-  const [allLocs, allSvcs] = await Promise.all([getAllLocations(), getAllServices()]);
-  const topMetros = allLocs.slice().sort((a, b) => b.population - a.population).slice(0, 50);
+  // Static-First: Pre-render top 50 active metros x 10 core services (respecting GEO_SCOPE)
+  const [scopedLocs, allSvcs] = await Promise.all([getScopedLocations(), getAllServices()]);
+  const topMetros = scopedLocs.slice().sort((a, b) => b.population - a.population).slice(0, 50);
   const coreServices = allSvcs.slice(0, 10);
 
   const params: { state: string; place: string; service: string }[] = [];
@@ -76,7 +75,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const isAllowed = await isLocationAndServiceAllowed(stateCode, place, serviceSlug);
   const title       = `${svc.service_name} in ${loc.place_name}, ${stateCode}`.slice(0, 60);
-  const description = `Need ${svc.service_name.toLowerCase()} in ${loc.place_name}, ${loc.state_name}? ${BRAND_NAME} provides 24/7 licensed service. Call ${PHONE_NUMBER} now.`.slice(0, 155);
+  const description = `Need ${svc.service_name.toLowerCase()} in ${loc.place_name}, ${loc.state_name}? ${BRAND_NAME} provides 24/7 local service. Call ${PHONE_NUMBER} now.`.slice(0, 155);
   const canonicalUrl = `${SITE_URL}/${stateCode.toLowerCase()}/${loc.place_slug}/${svc.service_slug}`;
 
   return {

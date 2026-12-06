@@ -35,7 +35,7 @@ export default async function Footer({
               {BRAND_NAME}
             </div>
             <p style={{ fontSize: "0.85rem", lineHeight: 1.6, marginBottom: 12, color: t.palette.muted }}>
-              Connecting homeowners with licensed, verified professionals {location !== "Nationwide" ? `in ${location}` : "across the US"}.
+              Connecting homeowners with local service professionals {location !== "Nationwide" ? `in ${location}` : "across the US"}.
             </p>
             <a href={`tel:${PHONE_TEL}`} style={{ color: t.palette.accent, fontWeight: 700, textDecoration: "none", fontSize: "0.95rem" }}>
               ☎ {PHONE_NUMBER}
@@ -92,7 +92,7 @@ export default async function Footer({
           }}
         >
           <span>&copy; {new Date().getFullYear()} {BRAND_NAME}. All rights reserved.</span>
-          <span>Licensed &amp; Insured &mdash; 24/7 Rapid Response</span>
+          <span>24/7 Local Dispatch &amp; Diagnostics</span>
         </div>
       </div>
     </footer>

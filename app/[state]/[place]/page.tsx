@@ -37,7 +37,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const canonicalUrl = `${SITE_URL}/${stateCode.toLowerCase()}/${loc.place_slug}`;
   return {
     title: `${NICHE_PLURAL} in ${loc.place_name}, ${stateCode} | ${BRAND_NAME}`,
-    description: `Find licensed ${NICHE_PLURAL.toLowerCase()} in ${loc.place_name}, ${loc.state_name}. 24/7 service available. Call ${PHONE_NUMBER}.`,
+    description: `Find local ${NICHE_PLURAL.toLowerCase()} in ${loc.place_name}, ${loc.state_name}. 24/7 service available. Call ${PHONE_NUMBER}.`,
     robots: isAllowed ? { index: true, follow: true } : { index: false, follow: true },
     alternates: { canonical: canonicalUrl },
     openGraph: { url: canonicalUrl },
@@ -202,7 +202,7 @@ export default async function CityPage({ params }: Props) {
                     {svc.service_name}
                   </div>
                   <div style={{ fontSize: "0.85rem", color: t.palette.muted, lineHeight: 1.5 }}>
-                    Professional {svc.service_name.toLowerCase()} in {loc.place_name}. Licensed specialists available 24/7.
+                    Professional {svc.service_name.toLowerCase()} in {loc.place_name}. Local specialists available 24/7.
                   </div>
                 </div>
                 <div style={{ marginTop: 16, fontSize: "0.85rem", fontWeight: 700, color: t.palette.accent, display: "flex", alignItems: "center", gap: 6 }}>

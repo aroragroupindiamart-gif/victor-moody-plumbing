@@ -111,6 +111,10 @@ export async function getAllLocations(): Promise<Location[]> {
   return ALL_LOCATIONS;
 }
 
+export async function getScopedLocations(): Promise<Location[]> {
+  return SCOPED_LOCATIONS;
+}
+
 export async function getAllServices(): Promise<Service[]> {
   return ALL_SERVICES;
 }

@@ -98,7 +98,7 @@ export default function HubTemplate({
       </section>
 
       {/* Main Content Body */}
-      <main style={{ maxWidth: 1100, margin: "0 auto", padding: "60px 24px" }}>
+      <div style={{ maxWidth: 1100, margin: "0 auto", padding: "60px 24px" }}>
         {/* Diagnostic Tree Section */}
         <section style={{ marginBottom: 60 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 24 }}>
@@ -265,7 +265,7 @@ export default function HubTemplate({
             Need Immediate Diagnostics or Same-Day Dispatch?
           </h2>
           <p style={{ color: "#BFDBFE", fontSize: "1.05rem", maxWidth: 600, margin: "0 auto 28px" }}>
-            Speak directly with our local diagnostic intake desk. Upfront estimates, verified state-licensed contractors, and zero after-hours emergency surcharge fees.
+            Speak directly with our local diagnostic intake desk. Upfront estimates, experienced local specialists, and zero after-hours emergency surcharge fees.
           </p>
           <a
             href={`tel:${did.tel}`}
@@ -287,7 +287,7 @@ export default function HubTemplate({
             <span>Call Now: {did.number}</span>
           </a>
         </section>
-      </main>
+      </div>
 
       <Footer />
     </div>

@@ -58,7 +58,7 @@ export default async function HomePage() {
           ● 24/7 LIVE DISPATCH ACTIVE
         </span>
         {" "}&mdash;{" "}
-        Licensed &amp; Insured Technicians On Standby Across US Metros &mdash;{" "}
+        Local {NICHE_PLURAL} On Standby Across US Metros &mdash;{" "}
         <a href={`tel:${PHONE_TEL}`} style={{ color: t.palette.text, fontWeight: 800, textDecoration: "none" }}>
           Call {PHONE_NUMBER}
         </a>
@@ -142,7 +142,7 @@ export default async function HomePage() {
           </div>
 
           <div style={{ display: "flex", gap: 24, justifyContent: "center", flexWrap: "wrap", fontSize: "0.9rem", color: t.palette.muted, fontWeight: 600 }}>
-            <span>✓ Licensed &amp; Insured Network</span>
+            <span>✓ Local Dispatch Network</span>
             <span>✓ Upfront Written Estimates</span>
             <span>✓ 24/7 Emergency Dispatch</span>
           </div>
@@ -158,7 +158,7 @@ export default async function HomePage() {
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 32 }}>
             {[
               { step: "01", title: "Call Our Dispatch Center", desc: `Call ${PHONE_NUMBER}. A live local dispatcher answers 24/7 &mdash; never an overseas bot.` },
-              { step: "02", title: "Technician Dispatched", desc: "The closest available licensed technician rolls to your address with a fully equipped vehicle." },
+              { step: "02", title: "Technician Dispatched", desc: "The closest available local technician rolls to your address with a fully equipped vehicle." },
               { step: "03", title: "Approved & Fixed", desc: "You review and approve a clear written quote before any work starts." },
             ].map((item) => (
               <div key={item.step} style={{ display: "flex", gap: 16 }}>
@@ -325,7 +325,7 @@ export default async function HomePage() {
       <section style={{ backgroundColor: t.palette.accent, padding: "50px 24px", textAlign: "center" }}>
         <div style={{ maxWidth: 700, margin: "0 auto" }}>
           <h2 style={{ fontSize: "2rem", fontWeight: 900, color: t.palette.accentText || "#ffffff", marginBottom: 12 }}>
-            Need A Licensed Plumber Right Now?
+            Need A Local Plumber Right Now?
           </h2>
           <p style={{ color: t.palette.accentText || "#ffffff", opacity: 0.9, marginBottom: 28, fontSize: "1.05rem" }}>
             Our verified local technicians are on standby 24/7 across US metros.

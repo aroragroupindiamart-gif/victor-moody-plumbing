@@ -6,6 +6,7 @@ export type ServiceItem = Service;
 export function formatAdminUnit(loc: EnrichedLocation): string {
   const name = (loc.county_name || "").trim();
   if (/\bparish$|\bborough$|\bcounty$|\bcensus area$|\bmunicipality$/i.test(name)) return name;
+  if (loc.state_code === "AK" && /anchorage/i.test(name)) return "Municipality of Anchorage";
   if (loc.state_code === "LA") return `${name} Parish`;
   if (loc.state_code === "AK") return `${name} Borough`;
   return `${name} County`;

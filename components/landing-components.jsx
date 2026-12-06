@@ -274,7 +274,7 @@ export function SectionHeading({ eyebrow, title, sub, className = "" }) {
 }
 
 const BADGES = [
-  { icon: "🛡", label: "Licensed" },
+  { icon: "🛡", label: "Experienced Local Techs" },
   { icon: "✓", label: "Bonded" },
   { icon: "✓", label: "Insured" },
   { icon: "◈", label: "Upfront Written Estimates" },
@@ -471,7 +471,7 @@ export function DispatchCommandPage(rawProps) {
           {p.service} in {p.city}, {p.stateCode}
         </h1>
         <p className="mt-4 max-w-2xl text-lg leading-relaxed text-slate-300">
-          Burst pipe, sewer backup or a leaking water heater? One call dispatches a licensed local plumber — no after-hours surcharge.
+          Burst pipe, sewer backup or a leaking water heater? One call dispatches a local plumber — no after-hours surcharge.
         </p>
         {/* Dispatch ticket */}
         <div className="mt-6 rounded-2xl border border-dashed p-5" style={{ borderColor: t.palette.line, backgroundColor: t.palette.surface }}>
@@ -529,7 +529,7 @@ export function CredentialPremiumPage(rawProps) {
       <DispatchTopBar {...p} dark={false} />
       <CredentialBand licenseNo={p.licenseNo} rating={p.rating} reviewCount={p.reviewCount} />
       <section className="mx-auto max-w-6xl px-4 pt-10 sm:pt-14">
-        <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#0B5CAD]">Licensed · Bonded · Insured</p>
+        <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#0B5CAD]">24/7 Local Specialists</p>
         <h1 className="mt-3 max-w-3xl text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl">
           {p.service} in {p.city}, {p.stateCode} — priced upfront, done right.
         </h1>
@@ -549,7 +549,7 @@ export function CredentialPremiumPage(rawProps) {
           <div className="mt-4"><TechnicianCard licenseNo={p.licenseNo} city={p.city} /></div>
         </div>
         <div>
-          <SectionHeading eyebrow="Service Standards" title={`Reliable ${p.service} in ${p.city}`} sub="Direct dispatch of licensed, verified local specialists." />
+          <SectionHeading eyebrow="Service Standards" title={`Reliable ${p.service} in ${p.city}`} sub="Direct dispatch of experienced local specialists." />
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             <div className="rounded-2xl border border-[#DDD2C2] bg-white p-5 shadow-sm">
               <div className="font-extrabold text-[#1C2B29] text-base mb-1">Direct Rapid Dispatch</div>
@@ -655,7 +655,7 @@ export function HyperlocalProofPage(rawProps) {
           Your {p.city} {p.service.toLowerCase()}.
         </h1>
         <p className="mt-4 max-w-2xl text-lg leading-relaxed text-[#3E5A50]">
-          Serving all of {p.city} — every neighborhood, around the clock. Licensed plumbers who know {p.city} homes, priced upfront.
+          Serving all of {p.city} — every neighborhood, around the clock. Local plumbers who know {p.city} homes, priced upfront.
         </p>
         <div className="mt-5 flex flex-wrap items-center gap-4">
           <TapToCallButton {...p} style={{ backgroundColor: t.palette.accent, color: "#fff" }} className={t.cta.radius} sublabel={`Local dispatch in ${p.city}`} dark />
@@ -667,18 +667,18 @@ export function HyperlocalProofPage(rawProps) {
         </ul>
       </section>
       <section className="mx-auto max-w-6xl px-4 py-12">
-        <SectionHeading eyebrow="Local Coverage" title={`Verified Service in ${p.city}`} sub={`Licensed contractors dispatched across all ${p.city} neighborhoods.`} />
+        <SectionHeading eyebrow="Local Coverage" title={`Verified Service in ${p.city}`} sub={`Local technicians dispatched across all ${p.city} neighborhoods.`} />
         <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <div className="rounded-2xl border bg-white p-5 shadow-sm">
             <div className="font-extrabold text-[#14342B] text-base mb-1">Rapid On-Site Arrival</div>
-            <p className="mt-2 text-sm leading-relaxed text-slate-700">Dedicated local dispatch coordinators route the closest licensed contractor directly to your property in {p.city}.</p>
+            <p className="mt-2 text-sm leading-relaxed text-slate-700">Dedicated local dispatch coordinators route the closest technician directly to your property in {p.city}.</p>
           </div>
           <div className="rounded-2xl border bg-white p-5 shadow-sm">
             <div className="font-extrabold text-[#14342B] text-base mb-1">Upfront Flat-Rate Pricing</div>
             <p className="mt-2 text-sm leading-relaxed text-slate-700">Receive a clear written quote approved before any work begins, with zero hidden after-hours fees.</p>
           </div>
           <div className="rounded-2xl border bg-white p-5 shadow-sm">
-            <div className="font-extrabold text-[#14342B] text-base mb-1">Licensed &amp; Insured Network</div>
+            <div className="font-extrabold text-[#14342B] text-base mb-1">Local Dispatch Network</div>
             <p className="mt-2 text-sm leading-relaxed text-slate-700">Every contractor in our network maintains active state licensing, bonding, and comprehensive liability insurance.</p>
           </div>
         </div>
@@ -725,7 +725,7 @@ export function OneThumbSpeedPage(rawProps) {
           {p.service}<br />{p.city}, {p.stateCode}
         </h1>
         <p className="mx-auto mt-4 max-w-md text-lg font-medium leading-relaxed text-[#3F4756]">
-          Licensed &amp; insured. Upfront price before work starts. No after-hours charge.
+          Upfront price before work starts. Same standard rates nights &amp; weekends.
         </p>
         <div className="mt-7">
           <TapToCallButton {...p} style={{ backgroundColor: t.palette.accent, color: "#fff", minHeight: 64 }}
